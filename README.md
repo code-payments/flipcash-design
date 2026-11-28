@@ -62,65 +62,77 @@ its own catalog and notes before the code-facing agents can work there.
 
 `tokens/design-tokens.json` holds the values that have to match across the two apps: springs,
 timings, delays, scales, type styles and haptic events. `tokens/design-tokens.schema.json` (JSON
-Schema 2020-12) checks its shape. Each token names its iOS and Android constant and the source line
-it was read from, at the commits listed under `sources`.
+Schema 2020-12) checks its shape. Each token cites the source line it was read from, at the commits
+listed under `sources`.
+
+The file follows iOS. Most calls in `docs/design-decisions.md` were made on the iOS app, so a
+token's key is its iOS constant (`ChatMotion.corner`, `Metrics.buttonPressScale`, `appTextMedium`)
+and its `value` is the iOS value. `ChatStyle.body` stands for three constants (`bodySize`,
+`bodyWeight`, `bodyLineHeight`). Haptics are keyed by event, since iOS names no event constants. A
+token tied to a decision row carries the row's date in `decision`.
 
 ### What a token says
 
-Every token has a `status`:
-
 | Status | Meaning |
 |---|---|
-| `agreed` | Both apps ship the same value, held in the token's `value`. |
-| `unresolved` | The apps differ, or one has no constant for a surface both have. Each side keeps its own `value`, and `differs` names the fields that disagree. |
+| `agreed` | Android ships `value` too. |
+| `drift` | Android has a constant for this and it differs. Its value sits in `android.value`, and `differs` names the fields. |
+| `missing` | Android has the surface but no constant for this, such as the press scale. |
 | `ios-only` | Only iOS has the surface, such as the tray. |
-| `paired` | Haptics only: both apps fire on this event today, each with its own API. Whether the two feel alike is a separate call. |
+| `paired` | Haptics only: both apps fire on this event today, each with its own API. |
 
-An `unresolved` token is a decision waiting to be made. Recording it in `docs/design-decisions.md`
-and setting the token to `agreed` belong in the same PR.
+`drift` and `missing` are Android work. Moving Android to `value` and setting the token to `agreed`
+land together. A change to an iOS value lands with its token edit, and with a decision row when it
+changes the feel.
 
 - **Springs** are a duration in seconds and a bounce from 0 up to 1, the form SwiftUI's
   `.spring(duration:bounce:)` takes. Compose converts with `dampingRatio = 1 - bounce` and
-  `stiffness = (2π / duration)²` at mass 1, the formula `ChatAnimations.kt` uses. Android tokens
-  also keep `asWritten`, the damping ratio and stiffness as the code spells them. Compare springs as
+  `stiffness = (2π / duration)²` at mass 1, the formula `ChatAnimations.kt` uses. Android refs also
+  keep `asWritten`, the damping ratio and stiffness as the code spells them. Compare springs as
   duration and bounce, within the file's `tolerance`.
 - **Timings** are a duration and the name of an easing curve from the file's `easing` table. Tests
   match the name. The bezier points are there for reference.
-- **Type styles** record a size, a line height (`null` where the platform leaves it to the face),
-  the weight the code declares, and the weight that draws. Tests compare `declaredWeight`. On
-  Android today, Avenir draws Bold with its Demi face, so `renderedWeight` shows where the two
-  coincide by accident.
+- **Type styles** are a size and the weight iOS renders, after `FontBook.appWeight` maps `.bold` to
+  Semibold. Line height is part of `value` only where iOS sets one. Elsewhere iOS leaves it to the
+  face, and Android's line height is recorded in `android.lineHeight` without being compared.
+  Android's test compares the weight its code declares. `android.renderedWeight` records the face
+  that draws, since Avenir draws Bold with its Demi face.
 - **Haptics** are named events (`press`, `release`, `commit`, `failure`, `reject`, `tick`,
   `arrival`, `threshold`), each with the feedback each app fires and the call sites.
 - **Reduced motion**: every spring, timing, delay and scale has a `reducedMotion` stand-in, whose
   `kind` is a key of `reducedMotionKinds`. `basis: implemented` cites the shipping code. `derived`
-  comes from motion lens rule 15 and is built nowhere yet.
+  comes from motion lens rule 15 and is built nowhere yet. Which Android setting stands for Reduce
+  Motion is still `open`, in `reducedMotionSignal`.
+- **`androidExtras`** lists Android constants with no iOS token, such as the jump-to-bottom badge's
+  springs, with what iOS does on that surface instead. Nothing compares them.
 
 ### How the apps use it
 
 Each app pins a commit of this repo and copies `tokens/design-tokens.json` into its test resources,
 with the commit recorded beside the copy. Updating the pin is a reviewed change in the app repo, the
 same way a protocol package version moves. Nothing reads the file at build time yet. Generating the
-apps' constants from it can come later, once the values settle.
+apps' constants from it can come later.
 
 ### The conformance test
 
 Each app gets one test that loads its copy of the file and walks a table mapping token keys to the
 app's own constants. On iOS it fits in `FlipcashTests` beside the chat tests, and on Android in a
-host-side unit test. The platform PRs settle exactly where. For each token that has a ref for that
-platform:
+host-side unit test. The platform PRs settle exactly where.
 
-- `agreed`: the constant equals `value`, within `tolerance`. Android converts its spring to
-  duration and bounce first.
-- `unresolved`: the constant equals that platform's own `value`. This keeps the file true to the
-  code. When a decision moves the token to `agreed`, the app that changes fails its test until its
-  code follows.
-- `ios-only`: the iOS test checks it and the Android test skips it.
+- **iOS** checks every token's constant against `value`, within `tolerance`.
+- **Android**, per status:
+  - `agreed`: the constant, converted to duration and bounce for a spring, equals `value`.
+  - `drift`: the constant equals `android.value`. This keeps the file true to the code. Fixing the
+    constant fails the test until the token moves to `agreed` in the same change.
+  - `missing`: the test keeps a list of the keys it expects to be missing. It fails when the file
+    has a `missing` token the list lacks, and when a listed key is no longer `missing`, so a gap
+    can't open or close unnoticed.
+  - `ios-only`: skipped.
 - `paired` haptics: the helper for the event fires the listed feedback, where the test can observe
   it.
 - `reducedMotion`: only `basis: implemented` stand-ins are checked.
 
-The table has to cover the file both ways. A token with a ref for that platform and no table entry
+The table has to cover the file both ways. A token the platform should check with no table entry
 fails, and so does a table entry with no token. A new constant then needs a token before the test
 passes.
 
