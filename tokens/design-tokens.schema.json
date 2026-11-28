@@ -1,0 +1,2811 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/code-payments/flipcash-design/tokens/design-tokens.schema.json",
+  "title": "Flipcash design tokens",
+  "description": "Motion, type and haptic tokens both apps check themselves against. See the Design tokens section of the README.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "sources",
+    "units",
+    "tolerance",
+    "springModel",
+    "easing",
+    "reducedMotionKinds",
+    "reducedMotionSignal",
+    "springs",
+    "timings",
+    "delays",
+    "scales",
+    "typography",
+    "haptics"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "houseStandard",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "houseStandard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "ios": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "android": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "bounce",
+        "scale",
+        "size"
+      ],
+      "properties": {
+        "duration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bounce": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "springModel": {
+      "type": "object"
+    },
+    "easing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linear",
+        "easeOut",
+        "easeIn",
+        "easeInOut",
+        "fastOutSlowIn",
+        "linearOutSlowIn",
+        "fastOutLinearIn"
+      ],
+      "properties": {
+        "linear": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "easeOut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "easeIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "easeInOut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "fastOutSlowIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "linearOutSlowIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "fastOutLinearIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reducedMotionKinds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fade",
+        "noBounce",
+        "dim",
+        "identity",
+        "unchanged"
+      ],
+      "properties": {
+        "fade": {
+          "type": "string"
+        },
+        "noBounce": {
+          "type": "string"
+        },
+        "dim": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "unchanged": {
+          "type": "string"
+        }
+      }
+    },
+    "reducedMotionSignal": {
+      "type": "object",
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ]
+    },
+    "springs": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/springToken"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/timingToken"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "delays": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/delayToken"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "scales": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/scaleToken"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "typeface",
+        "styles"
+      ],
+      "properties": {
+        "typeface": {
+          "$ref": "#/$defs/typefaceToken"
+        },
+        "styles": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/typeStyleToken"
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    },
+    "haptics": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/hapticToken"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "string",
+      "pattern": "^[^:\\s][^:]*:[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$",
+      "description": "A path in the platform repo at its pinned commit, then a line, a range or a list of them."
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "springValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "bounce"
+      ],
+      "properties": {
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds. Compose stiffness = (2 * pi / duration)^2."
+        },
+        "bounce": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "Compose dampingRatio = 1 - bounce. Negative bounce (overdamped) is out of scope."
+        }
+      }
+    },
+    "timingValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "easing"
+      ],
+      "properties": {
+        "duration": {
+          "$ref": "#/$defs/seconds"
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "easeOut",
+            "easeIn",
+            "easeInOut",
+            "fastOutSlowIn",
+            "linearOutSlowIn",
+            "fastOutLinearIn"
+          ],
+          "description": "A key of the top-level easing table. Tests match the name; the bezier points are informative."
+        },
+        "delay": {
+          "$ref": "#/$defs/seconds"
+        }
+      }
+    },
+    "scaleValue": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "typeStyleValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "lineHeight",
+        "declaredWeight",
+        "renderedWeight"
+      ],
+      "properties": {
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "pt on iOS, sp on Android."
+        },
+        "lineHeight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "null: the platform leaves line height to the face."
+        },
+        "declaredWeight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900,
+          "description": "The weight the code asks for. This is what a conformance test reads."
+        },
+        "renderedWeight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900,
+          "description": "The weight of the face that draws, after the platform's mapping."
+        }
+      }
+    },
+    "hapticRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feedback",
+        "sites"
+      ],
+      "properties": {
+        "feedback": {
+          "type": "string",
+          "description": "The platform API and parameters fired for this event."
+        },
+        "sites": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "springAsWritten": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dampingRatio",
+        "stiffness"
+      ],
+      "properties": {
+        "dampingRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "stiffness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stiffnessConstant": {
+          "type": "string",
+          "description": "The Compose constant the code names, if any."
+        }
+      }
+    },
+    "reducedMotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "basis"
+      ],
+      "description": "What replaces this token when the platform's reduced-motion signal is on.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "fade",
+            "noBounce",
+            "dim",
+            "identity",
+            "unchanged"
+          ],
+          "description": "A key of the top-level reducedMotionKinds table."
+        },
+        "basis": {
+          "enum": [
+            "implemented",
+            "derived"
+          ],
+          "description": "implemented: shipping code does this, at the cited source. derived: read from motion lens rule 15 and not built anywhere yet; tests skip it."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "identityValue": {
+          "type": "number"
+        },
+        "ios": {
+          "$ref": "#/$defs/source"
+        },
+        "android": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "dim"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "opacity"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "implemented"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "ios"
+                ]
+              },
+              {
+                "required": [
+                  "android"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "agreed",
+        "unresolved",
+        "ios-only",
+        "paired"
+      ],
+      "description": "agreed: both platforms ship the same value, held in `value`. unresolved: the platforms differ, or one has no constant for a surface both have; each side's value sits in its own ref, and BMc decides. ios-only: the surface exists only on iOS. paired (haptics only): both platforms fire on this event today, each with its own API; whether they feel alike is not judged."
+    },
+    "springToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/springValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/springValue"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/springValue"
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/springValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object"
+                  },
+                  "android": {
+                    "type": "object"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ios-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            },
+            "properties": {
+              "ios": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "android": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "differs"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "ios": {
+                      "type": "null"
+                    },
+                    "android": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": false
+        }
+      ]
+    },
+    "timingToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/timingValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/timingValue"
+                    },
+                    {
+                      "$ref": "#/$defs/springValue"
+                    }
+                  ],
+                  "description": "A side that runs this as a spring records a spring value, and the token lists kind in differs."
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/timingValue"
+                    },
+                    {
+                      "$ref": "#/$defs/springValue"
+                    }
+                  ],
+                  "description": "A side that runs this as a spring records a spring value, and the token lists kind in differs."
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/$defs/timingValue"
+                          },
+                          {
+                            "$ref": "#/$defs/springValue"
+                          }
+                        ],
+                        "description": "A side that runs this as a spring records a spring value, and the token lists kind in differs."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object"
+                  },
+                  "android": {
+                    "type": "object"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ios-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            },
+            "properties": {
+              "ios": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "android": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "differs"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "ios": {
+                      "type": "null"
+                    },
+                    "android": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": false
+        }
+      ]
+    },
+    "delayToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/seconds"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/seconds"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/seconds"
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/seconds"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object"
+                  },
+                  "android": {
+                    "type": "object"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ios-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            },
+            "properties": {
+              "ios": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "android": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "differs"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "ios": {
+                      "type": "null"
+                    },
+                    "android": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": false
+        }
+      ]
+    },
+    "scaleToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/scaleValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/scaleValue"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/scaleValue"
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/scaleValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object"
+                  },
+                  "android": {
+                    "type": "object"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ios-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            },
+            "properties": {
+              "ios": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "android": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "differs"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "ios": {
+                      "type": "null"
+                    },
+                    "android": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": false
+        }
+      ]
+    },
+    "typeStyleToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/typeStyleValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/typeStyleValue"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/typeStyleValue"
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/typeStyleValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object"
+                  },
+                  "android": {
+                    "type": "object"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ios-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            },
+            "properties": {
+              "ios": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "android": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "differs"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "ios": {
+                      "type": "null"
+                    },
+                    "android": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": false
+        }
+      ]
+    },
+    "typefaceToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object"
+                  },
+                  "android": {
+                    "type": "object"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "ios-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "value"
+                ]
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  },
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            },
+            "properties": {
+              "ios": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "android": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "differs"
+                ]
+              }
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "ios": {
+                      "type": "null"
+                    },
+                    "android": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": false
+        }
+      ]
+    },
+    "hapticToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "not": {}
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "lineHeight",
+              "declaredWeight",
+              "renderedWeight"
+            ]
+          }
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hapticRef"
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hapticRef"
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence. It does not settle the token."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ios": {
+                "type": "object"
+              },
+              "android": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "paired",
+                "unresolved"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
