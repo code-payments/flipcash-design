@@ -100,9 +100,10 @@ changes the feel.
 - **Haptics** are named events (`press`, `release`, `commit`, `failure`, `reject`, `tick`,
   `arrival`, `threshold`), each with the feedback each app fires and the call sites.
 - **Reduced motion**: every spring, timing, delay and scale has a `reducedMotion` stand-in, whose
-  `kind` is a key of `reducedMotionKinds`. `basis: implemented` cites the shipping code. `derived`
-  comes from motion lens rule 15 and is built nowhere yet. Which Android setting stands for Reduce
-  Motion is still `open`, in `reducedMotionSignal`.
+  `kind` is a key of `reducedMotionKinds`. `basis: implemented` cites the iOS code that branches on
+  Reduce Motion for that token. `derived` means iOS has no such branch, so the stand-in comes from
+  motion lens rule 15. Which Android setting stands for Reduce Motion is still `open`, in
+  `reducedMotionSignal`.
 - **`androidExtras`** lists Android constants with no iOS token, such as the jump-to-bottom badge's
   springs, with what iOS does on that surface instead. Nothing compares them.
 
@@ -122,15 +123,17 @@ host-side unit test. The platform PRs settle exactly where.
 - **iOS** checks every token's constant against `value`, within `tolerance`.
 - **Android**, per status:
   - `agreed`: the constant, converted to duration and bounce for a spring, equals `value`.
-  - `drift`: the constant equals `android.value`. This keeps the file true to the code. Fixing the
-    constant fails the test until the token moves to `agreed` in the same change.
+  - `drift`: the constant equals `android.value`. This keeps the file true to the code. To close a
+    drift, a PR here moves the token to `agreed` first. The Android PR then changes the constant
+    and moves its pinned copy to that commit, so the test sees both in one change.
   - `missing`: the test keeps a list of the keys it expects to be missing. It fails when the file
     has a `missing` token the list lacks, and when a listed key is no longer `missing`, so a gap
     can't open or close unnoticed.
   - `ios-only`: skipped.
 - `paired` haptics: the helper for the event fires the listed feedback, where the test can observe
   it.
-- `reducedMotion`: only `basis: implemented` stand-ins are checked.
+- `reducedMotion`: iOS checks the `basis: implemented` stand-ins, since each cites its code. Android
+  checks none until `reducedMotionSignal` is decided, and neither app checks a `derived` one.
 
 The table has to cover the file both ways. A token the platform should check with no table entry
 fails, and so does a table entry with no token. A new constant then needs a token before the test
