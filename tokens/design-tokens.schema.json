@@ -646,7 +646,7 @@
             "implemented",
             "derived"
           ],
-          "description": "implemented: shipping code does this, at the cited source. derived: read from motion lens rule 15 and not built anywhere yet; tests skip it."
+          "description": "implemented: iOS branches on Reduce Motion for this token, at the cited source. derived: iOS has no Reduce Motion branch for this token, so the stand-in is read from motion lens rule 15; tests skip it."
         },
         "opacity": {
           "type": "number",

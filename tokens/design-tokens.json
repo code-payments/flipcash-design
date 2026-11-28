@@ -119,7 +119,7 @@
     }
   },
   "reducedMotionKinds": {
-    "fade": "Drop the movement and scale; animate opacity only, over the token's duration, easeOut.",
+    "fade": "Drop the movement, blur and scale; opacity and color still animate, on the token's own curve and duration.",
     "noBounce": "Keep the movement at the same duration with bounce 0.",
     "dim": "Instead of scaling, take opacity to the given value.",
     "identity": "The scale or offset stays at its resting value (1 for a scale, 0 for an offset); the opacity part still runs.",
@@ -276,7 +276,8 @@
       "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Chat/ReactionPillRowView.swift:366-386"
       },
       "ios": {
         "symbol": "ChatMotion.reaction",
@@ -301,7 +302,8 @@
       "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Chat/ReactionPillRowView.swift:275-279"
       },
       "ios": {
         "symbol": "ChatMotion.reactionExit",
@@ -821,7 +823,8 @@
       },
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Tray/TrayStack.swift:166-175"
       },
       "ios": {
         "symbol": "TrayMotion.contentIn",
@@ -838,7 +841,8 @@
       },
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Tray/TrayStack.swift:166-175"
       },
       "ios": {
         "symbol": "TrayMotion.contentOut",
@@ -855,7 +859,8 @@
       },
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Tray/TrayAction.swift:118-129"
       },
       "ios": {
         "symbol": "TrayMotion.labelOut",
@@ -872,7 +877,8 @@
       },
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Tray/TrayAction.swift:118-129"
       },
       "ios": {
         "symbol": "TrayMotion.labelIn",
@@ -985,7 +991,8 @@
       ],
       "reducedMotion": {
         "kind": "unchanged",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "Flipcash/Core/Screens/Conversation/AttachSurface.swift:225-230"
       },
       "ios": {
         "symbol": "ChatMotion.attachContentIn",
@@ -1014,7 +1021,8 @@
       ],
       "reducedMotion": {
         "kind": "unchanged",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "Flipcash/Core/Screens/Conversation/AttachSurface.swift:225-230"
       },
       "ios": {
         "symbol": "ChatMotion.attachContentOut",
