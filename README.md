@@ -42,6 +42,7 @@ Then run `/mcp` and authenticate the `figma` server. Your Figma account needs ac
 | `skills/critique` | `/flipcash-design:critique`: review a PR, branch, screen or Figma frame against the standard |
 | `skills/walkthrough` | `/flipcash-design:walkthrough`: a punch list of what drifted since the last walkthrough |
 | `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change |
+| `tokens/` | The motion, type and haptic values both apps test themselves against, and the schema that checks the file |
 
 ## App repos
 
@@ -56,6 +57,72 @@ When the plugin runs inside an app repo, the skills and agents read both files. 
 walkthrough stop. The iOS repo has both files. Android has neither yet (its
 `docs/architecture/07-design-system.md` describes the UI modules, not each component) and needs
 its own catalog and notes before the code-facing agents can work there.
+
+## Design tokens
+
+`tokens/design-tokens.json` holds the values that have to match across the two apps: springs,
+timings, delays, scales, type styles and haptic events. `tokens/design-tokens.schema.json` (JSON
+Schema 2020-12) checks its shape. Each token names its iOS and Android constant and the source line
+it was read from, at the commits listed under `sources`.
+
+### What a token says
+
+Every token has a `status`:
+
+| Status | Meaning |
+|---|---|
+| `agreed` | Both apps ship the same value, held in the token's `value`. |
+| `unresolved` | The apps differ, or one has no constant for a surface both have. Each side keeps its own `value`, and `differs` names the fields that disagree. |
+| `ios-only` | Only iOS has the surface, such as the tray. |
+| `paired` | Haptics only: both apps fire on this event today, each with its own API. Whether the two feel alike is a separate call. |
+
+An `unresolved` token is a decision waiting to be made. Recording it in `docs/design-decisions.md`
+and setting the token to `agreed` belong in the same PR.
+
+- **Springs** are a duration in seconds and a bounce from 0 up to 1, the form SwiftUI's
+  `.spring(duration:bounce:)` takes. Compose converts with `dampingRatio = 1 - bounce` and
+  `stiffness = (2π / duration)²` at mass 1, the formula `ChatAnimations.kt` uses. Android tokens
+  also keep `asWritten`, the damping ratio and stiffness as the code spells them. Compare springs as
+  duration and bounce, within the file's `tolerance`.
+- **Timings** are a duration and the name of an easing curve from the file's `easing` table. Tests
+  match the name. The bezier points are there for reference.
+- **Type styles** record a size, a line height (`null` where the platform leaves it to the face),
+  the weight the code declares, and the weight that draws. Tests compare `declaredWeight`. On
+  Android today, Avenir draws Bold with its Demi face, so `renderedWeight` shows where the two
+  coincide by accident.
+- **Haptics** are named events (`press`, `release`, `commit`, `failure`, `reject`, `tick`,
+  `arrival`, `threshold`), each with the feedback each app fires and the call sites.
+- **Reduced motion**: every spring, timing, delay and scale has a `reducedMotion` stand-in, whose
+  `kind` is a key of `reducedMotionKinds`. `basis: implemented` cites the shipping code. `derived`
+  comes from motion lens rule 15 and is built nowhere yet.
+
+### How the apps use it
+
+Each app pins a commit of this repo and copies `tokens/design-tokens.json` into its test resources,
+with the commit recorded beside the copy. Updating the pin is a reviewed change in the app repo, the
+same way a protocol package version moves. Nothing reads the file at build time yet. Generating the
+apps' constants from it can come later, once the values settle.
+
+### The conformance test
+
+Each app gets one test that loads its copy of the file and walks a table mapping token keys to the
+app's own constants. On iOS it fits in `FlipcashTests` beside the chat tests, and on Android in a
+host-side unit test. The platform PRs settle exactly where. For each token that has a ref for that
+platform:
+
+- `agreed`: the constant equals `value`, within `tolerance`. Android converts its spring to
+  duration and bounce first.
+- `unresolved`: the constant equals that platform's own `value`. This keeps the file true to the
+  code. When a decision moves the token to `agreed`, the app that changes fails its test until its
+  code follows.
+- `ios-only`: the iOS test checks it and the Android test skips it.
+- `paired` haptics: the helper for the event fires the listed feedback, where the test can observe
+  it.
+- `reducedMotion`: only `basis: implemented` stand-ins are checked.
+
+The table has to cover the file both ways. A token with a ref for that platform and no table entry
+fails, and so does a table entry with no token. A new constant then needs a token before the test
+passes.
 
 ## Changing the standard
 
