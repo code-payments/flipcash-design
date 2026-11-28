@@ -351,7 +351,8 @@
       "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Chat/ReactionPillView.swift:192-193"
       },
       "ios": {
         "symbol": "ChatMotion.reactionChange",
@@ -376,7 +377,8 @@
       "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "Flipcash/Core/Screens/Conversation/AttachPanel.swift:71-93"
       },
       "ios": {
         "symbol": "ChatMotion.attachPanel",
@@ -401,7 +403,8 @@
       "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "Flipcash/Core/Screens/Conversation/AttachPanel.swift:71-93"
       },
       "ios": {
         "symbol": "ChatMotion.attachCard",
@@ -672,7 +675,8 @@
       "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "Flipcash/Core/Screens/Conversation/AttachPanel.swift:71-93"
       },
       "ios": {
         "symbol": "ChatMotion.composerChip",
@@ -1142,15 +1146,18 @@
         "easing": "linear"
       },
       "reducedMotion": {
-        "kind": "unchanged",
-        "basis": "derived"
+        "kind": "identity",
+        "identityValue": 0,
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeControl.swift:121"
       },
       "ios": {
         "symbol": "SwipeMetrics.shakeDuration",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:110"
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:110",
+        "easingAt": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeControl.swift:122"
       },
       "android": null,
-      "note": "Easing not read from source; iOS drives the shake as keyframes. Decide the reduced-motion stand-in with the shake."
+      "note": "iOS runs the whole shake, 3 swings of 8 pt (SwipeMetrics.swift:105-108), on one linear curve over this duration, and skips it under Reduce Motion."
     },
     "SwipeMetrics.failureTintFade": {
       "status": "missing",
@@ -1296,7 +1303,8 @@
       "value": 0.4,
       "reducedMotion": {
         "kind": "identity",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Chat/ReactionPillRowView.swift:366"
       },
       "ios": {
         "symbol": "ChatMotion.reactionEnterScale",
@@ -1313,7 +1321,8 @@
       "value": 0.6,
       "reducedMotion": {
         "kind": "identity",
-        "basis": "derived"
+        "basis": "implemented",
+        "ios": "FlipcashUI/Sources/FlipcashUI/Chat/ReactionPillRowView.swift:275"
       },
       "ios": {
         "symbol": "ChatMotion.reactionExitScale",
