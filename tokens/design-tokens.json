@@ -126,7 +126,7 @@
     "unchanged": "The token only changes opacity or color, or is a wait. Keep it."
   },
   "reducedMotionSignal": {
-    "status": "unresolved",
+    "status": "open",
     "description": "What turns the reducedMotion stand-ins on.",
     "ios": {
       "symbol": "UIAccessibility.isReduceMotionEnabled / \\.accessibilityReduceMotion",
@@ -140,13 +140,14 @@
     "note": "Android needs a rule for when its stand-ins apply. Neither platform reads the signal in one place today."
   },
   "springs": {
-    "insertion": {
+    "ChatMotion.insertion": {
       "status": "agreed",
       "description": "A new message bubble entering the transcript.",
       "value": {
         "duration": 0.27,
         "bounce": 0.15
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -164,13 +165,14 @@
         }
       }
     },
-    "reflow": {
+    "ChatMotion.reflow": {
       "status": "agreed",
       "description": "Rows moving to make room or close a gap.",
       "value": {
         "duration": 0.35,
         "bounce": 0.0
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -188,13 +190,14 @@
         }
       }
     },
-    "fromTyping": {
+    "ChatMotion.fromTyping": {
       "status": "agreed",
       "description": "A message growing out of the typing bubble.",
       "value": {
         "duration": 0.2,
         "bounce": 0.21
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -212,13 +215,14 @@
         }
       }
     },
-    "swap": {
+    "ChatMotion.swap": {
       "status": "agreed",
       "description": "The bottom bar swapping between states.",
       "value": {
         "duration": 0.27,
         "bounce": 0.31
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -236,13 +240,14 @@
         }
       }
     },
-    "delivered": {
+    "ChatMotion.delivered": {
       "status": "agreed",
       "description": "The Delivered line appearing under a sent message.",
       "value": {
         "duration": 0.4,
         "bounce": 0.12
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -261,13 +266,14 @@
       },
       "note": "Android's stiffness 250 converts to 0.397 s, inside the 0.005 s tolerance."
     },
-    "reaction": {
+    "ChatMotion.reaction": {
       "status": "agreed",
       "description": "A reaction pill springing in.",
       "value": {
         "duration": 0.32,
         "bounce": 0.35
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -285,13 +291,14 @@
         }
       }
     },
-    "reactionExit": {
+    "ChatMotion.reactionExit": {
       "status": "agreed",
       "description": "A reaction pill leaving.",
       "value": {
         "duration": 0.2,
         "bounce": 0.0
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -309,13 +316,14 @@
         }
       }
     },
-    "reactionReflow": {
+    "ChatMotion.reactionReflow": {
       "status": "agreed",
       "description": "Reaction pills closing up after one leaves.",
       "value": {
         "duration": 0.35,
         "bounce": 0.0
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -333,13 +341,14 @@
         }
       }
     },
-    "reactionChange": {
+    "ChatMotion.reactionChange": {
       "status": "agreed",
       "description": "A reaction pill changing its count or emoji.",
       "value": {
         "duration": 0.24,
         "bounce": 0.0
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -357,13 +366,14 @@
         }
       }
     },
-    "attachPanel": {
+    "ChatMotion.attachPanel": {
       "status": "agreed",
       "description": "The attach panel growing out of the + button.",
       "value": {
         "duration": 0.27,
         "bounce": 0.31
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -381,13 +391,14 @@
         }
       }
     },
-    "attachCard": {
+    "ChatMotion.attachCard": {
       "status": "agreed",
       "description": "The attach card and photo overlay opening and closing.",
       "value": {
         "duration": 0.3,
         "bounce": 0.0
       },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -405,23 +416,24 @@
         }
       }
     },
-    "read": {
-      "status": "unresolved",
+    "ChatMotion.read": {
+      "status": "drift",
       "description": "Read replacing Delivered under a sent message.",
+      "value": {
+        "duration": 0.26,
+        "bounce": 0.26
+      },
       "differs": [
         "duration"
       ],
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.read",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:137",
-        "value": {
-          "duration": 0.26,
-          "bounce": 0.26
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:137"
       },
       "android": {
         "symbol": "ChatAnimations.readSwap",
@@ -439,23 +451,24 @@
       "houseStandard": "motion lens rule 4: a spring is a duration (0.17-0.45 s) and a bounce (0-0.35)",
       "note": "Android runs at Spring.StiffnessHigh, about a quarter of iOS's duration."
     },
-    "replySurface": {
-      "status": "unresolved",
+    "ChatMotion.replySurface": {
+      "status": "drift",
       "description": "The reply preview opening above the composer.",
+      "value": {
+        "duration": 0.28,
+        "bounce": 0.0
+      },
       "differs": [
         "duration"
       ],
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.replySurface",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:128",
-        "value": {
-          "duration": 0.28,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:128"
       },
       "android": {
         "symbol": "ChatAnimations.replySurface",
@@ -485,23 +498,24 @@
       },
       "note": "Android has two copies. ChatAnimations.kt:86 says it mirrors iOS replySurface at 0.22 s, which is iOS barInset's duration; ChatInput.kt:277 matches iOS at 0.28 s."
     },
-    "sendButton": {
-      "status": "unresolved",
+    "ChatMotion.sendButton": {
+      "status": "drift",
       "description": "The send button appearing and leaving.",
+      "value": {
+        "duration": 0.17,
+        "bounce": 0.34
+      },
       "differs": [
         "duration"
       ],
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.sendButton",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:144",
-        "value": {
-          "duration": 0.17,
-          "bounce": 0.34
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:144"
       },
       "android": {
         "symbol": "ChatInput sendSpec",
@@ -523,23 +537,24 @@
       },
       "houseStandard": "motion lens rule 4: a spring is a duration (0.17-0.45 s) and a bounce (0-0.35)"
     },
-    "bubbleCorner": {
-      "status": "unresolved",
+    "ChatMotion.corner": {
+      "status": "drift",
       "description": "A bubble's corners reshaping as its run changes.",
+      "value": {
+        "duration": 0.45,
+        "bounce": 0.32
+      },
       "differs": [
         "duration"
       ],
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.corner",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:147",
-        "value": {
-          "duration": 0.45,
-          "bounce": 0.32
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:147"
       },
       "android": {
         "symbol": "Bubble cornerSpec",
@@ -554,148 +569,126 @@
         }
       }
     },
-    "scroll": {
-      "status": "unresolved",
+    "ChatMotion.scroll": {
+      "status": "missing",
       "description": "The transcript scrolling to a message.",
+      "value": {
+        "duration": 0.3,
+        "bounce": 0.12
+      },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.scroll",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:109",
-        "value": {
-          "duration": 0.3,
-          "bounce": 0.12
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:109"
       },
       "android": null,
       "note": "No Android constant. LazyListState.animateScrollToItem runs on its default spec (MessageList.kt)."
     },
-    "keyboardScroll": {
-      "status": "unresolved",
+    "ChatMotion.keyboardScroll": {
+      "status": "missing",
       "description": "The transcript following the keyboard.",
+      "value": {
+        "duration": 0.3,
+        "bounce": 0.0
+      },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.keyboardScroll",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:117",
-        "value": {
-          "duration": 0.3,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:117"
       },
       "android": null
     },
-    "replyMerge": {
-      "status": "unresolved",
+    "ChatMotion.replyMerge": {
+      "status": "missing",
       "description": "A reply quote merging into its sent bubble.",
+      "value": {
+        "duration": 0.5,
+        "bounce": 0.0
+      },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.replyMerge",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:131",
-        "value": {
-          "duration": 0.5,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:131"
       },
       "android": null,
       "houseStandard": "motion lens rule 4: a spring is a duration (0.17-0.45 s) and a bounce (0-0.35)",
       "note": "0.5 s is above lens rule 4's 0.45 s ceiling."
     },
-    "barInset": {
-      "status": "unresolved",
+    "ChatMotion.barInset": {
+      "status": "missing",
       "description": "The composer's width changing as controls come and go.",
+      "value": {
+        "duration": 0.22,
+        "bounce": 0.14
+      },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.barInset",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:142",
-        "value": {
-          "duration": 0.22,
-          "bounce": 0.14
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:142"
       },
       "android": null
     },
-    "inviteCardExit": {
-      "status": "unresolved",
+    "ChatMotion.inviteCardExit": {
+      "status": "missing",
       "description": "An invite card leaving the transcript.",
+      "value": {
+        "duration": 0.32,
+        "bounce": 0.0
+      },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.inviteCardExit",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:153",
-        "value": {
-          "duration": 0.32,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:153"
       },
       "android": null
     },
-    "composerChip": {
-      "status": "unresolved",
+    "ChatMotion.composerChip": {
+      "status": "missing",
       "description": "A photo chip arriving in or leaving the composer.",
+      "value": {
+        "duration": 0.32,
+        "bounce": 0.35
+      },
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.composerChip",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:187",
-        "value": {
-          "duration": 0.32,
-          "bounce": 0.35
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:187"
       },
       "android": null,
       "note": "iOS aliases ChatMotion.reaction. Android's ComposerPhotoChips.kt declares no spring."
     },
-    "jumpEnter": {
-      "status": "unresolved",
-      "description": "The jump-to-bottom button appearing.",
-      "differs": [
-        "duration",
-        "bounce"
-      ],
-      "reducedMotion": {
-        "kind": "fade",
-        "basis": "derived"
-      },
-      "ios": {
-        "symbol": "ChatMotion.reflow, in JumpToBottomOverlay",
-        "source": "Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:193",
-        "value": {
-          "duration": 0.35,
-          "bounce": 0.0
-        }
-      },
-      "android": {
-        "symbol": "ChatAnimations.jumpEnter",
-        "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:116",
-        "asWritten": {
-          "dampingRatio": 0.75,
-          "stiffness": 439
-        },
-        "value": {
-          "duration": 0.3,
-          "bounce": 0.25
-        }
-      },
-      "note": "iOS fades the button in and out on reflow, opacity only. ChatAnimations.kt cites an iOS jumpEnter spring (response 0.3, bounce 0.25) that iOS doesn't have at the pinned commit."
-    },
-    "press": {
-      "status": "unresolved",
+    "Metrics.buttonPressAnimation": {
+      "status": "missing",
       "description": "A tappable control shrinking under the finger and returning.",
+      "value": {
+        "duration": 0.2,
+        "bounce": 0.0
+      },
+      "decision": "2026-11-19",
       "reducedMotion": {
         "kind": "dim",
         "opacity": 0.7,
@@ -704,19 +697,19 @@
       },
       "ios": {
         "symbol": "Metrics.buttonPressAnimation",
-        "source": "FlipcashUI/Sources/FlipcashUI/Metrics.swift:33",
-        "value": {
-          "duration": 0.2,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Metrics.swift:33"
       },
       "android": null,
       "houseStandard": "motion lens rule 16 (decision 2026-11-19): press shrinks to 0.95 over 0.2 s, bounce 0; dims to 0.7 under Reduce Motion",
       "note": "Android has no press spring and no motion slot in CodeTheme (Theme.kt:108-117)."
     },
-    "slideSnapBack": {
-      "status": "unresolved",
+    "SwipeMetrics.snapBack": {
+      "status": "drift",
       "description": "The slide-to-confirm thumb returning to the start.",
+      "value": {
+        "duration": 0.4,
+        "bounce": 0.0
+      },
       "differs": [
         "duration"
       ],
@@ -727,11 +720,7 @@
       },
       "ios": {
         "symbol": "SwipeMetrics.snapBack",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:60",
-        "value": {
-          "duration": 0.4,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:60"
       },
       "android": {
         "symbol": "SlideToConfirm snapAnimationSpec = spring()",
@@ -748,9 +737,13 @@
       },
       "note": "Android uses Compose's default spring(): no bouncing, StiffnessMedium."
     },
-    "slidePress": {
-      "status": "unresolved",
+    "SwipeMetrics.press": {
+      "status": "missing",
       "description": "The slide-to-confirm thumb reacting to a press.",
+      "value": {
+        "duration": 0.3,
+        "bounce": 0.25
+      },
       "reducedMotion": {
         "kind": "noBounce",
         "basis": "implemented",
@@ -758,17 +751,17 @@
       },
       "ios": {
         "symbol": "SwipeMetrics.press",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:62",
-        "value": {
-          "duration": 0.3,
-          "bounce": 0.25
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:62"
       },
       "android": null
     },
-    "slideNudge": {
-      "status": "unresolved",
+    "SwipeMetrics.nudge": {
+      "status": "drift",
       "description": "The slide-to-confirm hint nudge.",
+      "value": {
+        "duration": 0.25,
+        "bounce": 0.0
+      },
       "differs": [
         "duration",
         "bounce"
@@ -780,11 +773,7 @@
       },
       "ios": {
         "symbol": "SwipeMetrics.nudge",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:64",
-        "value": {
-          "duration": 0.25,
-          "bounce": 0.0
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:64"
       },
       "android": {
         "symbol": "SlideToConfirm hint bump",
@@ -801,13 +790,14 @@
       },
       "note": "Android: Spring.DampingRatioMediumBouncy with Spring.StiffnessLow, a 0.44 s spring at bounce 0.5."
     },
-    "trayResize": {
+    "TrayMotion.resize": {
       "status": "ios-only",
       "description": "A tray resizing between pages.",
       "value": {
         "duration": 0.35,
         "bounce": 0.0
       },
+      "decision": "2026-10-27",
       "reducedMotion": {
         "kind": "fade",
         "basis": "derived"
@@ -818,7 +808,7 @@
       },
       "android": null
     },
-    "trayContentIn": {
+    "TrayMotion.contentIn": {
       "status": "ios-only",
       "description": "Tray content arriving.",
       "value": {
@@ -835,7 +825,7 @@
       },
       "android": null
     },
-    "trayContentOut": {
+    "TrayMotion.contentOut": {
       "status": "ios-only",
       "description": "Tray content leaving.",
       "value": {
@@ -852,7 +842,7 @@
       },
       "android": null
     },
-    "trayLabelOut": {
+    "TrayMotion.labelOut": {
       "status": "ios-only",
       "description": "A tray label leaving.",
       "value": {
@@ -869,7 +859,7 @@
       },
       "android": null
     },
-    "trayLabelIn": {
+    "TrayMotion.labelIn": {
       "status": "ios-only",
       "description": "A tray label arriving.",
       "value": {
@@ -888,9 +878,13 @@
     }
   },
   "timings": {
-    "receiptExitFade": {
-      "status": "unresolved",
+    "ChatMotion.receiptExitFade": {
+      "status": "drift",
       "description": "A receipt line fading out as the row below takes its place.",
+      "value": {
+        "duration": 0.065,
+        "easing": "easeOut"
+      },
       "differs": [
         "duration",
         "easing"
@@ -902,10 +896,6 @@
       "ios": {
         "symbol": "ChatMotion.receiptExitFade",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:241",
-        "value": {
-          "duration": 0.065,
-          "easing": "easeOut"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/ChatReceiptView.swift:251"
       },
       "android": {
@@ -918,9 +908,14 @@
       },
       "note": "ChatMotion.swift:234-240 ties 0.065 s to the reflow geometry. ChatAnimations.kt says iOS uses 0.08 s, which predates code-ios-app#1285. Android's tween takes Compose's default easing."
     },
-    "fromTypingTextFade": {
-      "status": "unresolved",
+    "ChatMotion.fromTypingTextFade": {
+      "status": "drift",
       "description": "A message's text fading in as it grows out of the typing bubble.",
+      "value": {
+        "duration": 0.155,
+        "easing": "easeOut",
+        "delay": 0.058
+      },
       "differs": [
         "easing"
       ],
@@ -931,11 +926,6 @@
       "ios": {
         "symbol": "ChatMotion.fromTypingTextFade",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:247",
-        "value": {
-          "duration": 0.155,
-          "easing": "easeOut",
-          "delay": 0.058
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/ChatColumnCell.swift:436-439"
       },
       "android": {
@@ -949,9 +939,13 @@
         "easingAt": "apps/flipcash/features/messenger/src/main/kotlin/com/flipcash/app/messenger/internal/screens/components/MessageList.kt:655-658"
       }
     },
-    "fromTypingDotsFade": {
-      "status": "unresolved",
+    "ChatMotion.fromTypingDotsFade": {
+      "status": "drift",
       "description": "The typing dots fading out where they stood.",
+      "value": {
+        "duration": 0.08,
+        "easing": "easeOut"
+      },
       "differs": [
         "easing"
       ],
@@ -962,10 +956,6 @@
       "ios": {
         "symbol": "ChatMotion.fromTypingDotsFade",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:249",
-        "value": {
-          "duration": 0.08,
-          "easing": "easeOut"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/ChatColumnCell.swift:455-456"
       },
       "android": {
@@ -978,9 +968,14 @@
         "easingAt": "apps/flipcash/features/messenger/src/main/kotlin/com/flipcash/app/messenger/internal/screens/components/MessageList.kt:661"
       }
     },
-    "attachContentIn": {
-      "status": "unresolved",
+    "ChatMotion.attachContentIn": {
+      "status": "drift",
       "description": "The attach card's content fading in.",
+      "value": {
+        "duration": 0.165,
+        "easing": "easeOut",
+        "delay": 0.135
+      },
       "differs": [
         "easing"
       ],
@@ -990,12 +985,7 @@
       },
       "ios": {
         "symbol": "ChatMotion.attachContentIn",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:183",
-        "value": {
-          "duration": 0.165,
-          "easing": "easeOut",
-          "delay": 0.135
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:183"
       },
       "android": {
         "symbol": "AttachSurface content fade",
@@ -1008,9 +998,13 @@
       },
       "note": "iOS derives both numbers from attachCard: 0.55 and 0.45 of its 0.30 s."
     },
-    "attachContentOut": {
-      "status": "unresolved",
+    "ChatMotion.attachContentOut": {
+      "status": "drift",
       "description": "The attach card's content fading out.",
+      "value": {
+        "duration": 0.105,
+        "easing": "easeOut"
+      },
       "differs": [
         "easing"
       ],
@@ -1020,11 +1014,7 @@
       },
       "ios": {
         "symbol": "ChatMotion.attachContentOut",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:179",
-        "value": {
-          "duration": 0.105,
-          "easing": "easeOut"
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:179"
       },
       "android": {
         "symbol": "AttachSurface content fade",
@@ -1035,9 +1025,13 @@
         }
       }
     },
-    "attentionRise": {
-      "status": "unresolved",
+    "ChatMotion.attentionRise": {
+      "status": "missing",
       "description": "A jumped-to message's highlight lighting up.",
+      "value": {
+        "duration": 0.15,
+        "easing": "easeOut"
+      },
       "reducedMotion": {
         "kind": "unchanged",
         "basis": "derived"
@@ -1045,18 +1039,18 @@
       "ios": {
         "symbol": "ChatMotion.attentionRise",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:225",
-        "value": {
-          "duration": 0.15,
-          "easing": "easeOut"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/BubbleBackgroundView.swift:230-231"
       },
       "android": null,
       "note": "ChatAnimations has no rise constant."
     },
-    "attentionHold": {
-      "status": "unresolved",
+    "ChatMotion.attentionHold": {
+      "status": "drift",
       "description": "The highlight holding at full strength.",
+      "value": {
+        "duration": 0.45,
+        "easing": "linear"
+      },
       "differs": [
         "duration"
       ],
@@ -1067,10 +1061,6 @@
       "ios": {
         "symbol": "ChatMotion.attentionHold",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:226",
-        "value": {
-          "duration": 0.45,
-          "easing": "linear"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/BubbleBackgroundView.swift:232"
       },
       "android": {
@@ -1082,9 +1072,13 @@
         }
       }
     },
-    "attentionFade": {
-      "status": "unresolved",
+    "ChatMotion.attentionFade": {
+      "status": "drift",
       "description": "The highlight fading away.",
+      "value": {
+        "duration": 0.4,
+        "easing": "easeInOut"
+      },
       "differs": [
         "duration",
         "easing"
@@ -1096,10 +1090,6 @@
       "ios": {
         "symbol": "ChatMotion.attentionFade",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:227",
-        "value": {
-          "duration": 0.4,
-          "easing": "easeInOut"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/BubbleBackgroundView.swift:233"
       },
       "android": {
@@ -1111,9 +1101,13 @@
         }
       }
     },
-    "contextMenuLanding": {
-      "status": "unresolved",
+    "ChatMotion.contextMenuLanding": {
+      "status": "drift",
       "description": "A long-pressed bubble settling back into its row.",
+      "value": {
+        "duration": 0.3,
+        "easing": "easeInOut"
+      },
       "differs": [
         "kind"
       ],
@@ -1124,10 +1118,6 @@
       "ios": {
         "symbol": "ChatMotion.contextMenuLanding",
         "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:220",
-        "value": {
-          "duration": 0.3,
-          "easing": "easeInOut"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Chat/MessageLiftOverlay.swift:161"
       },
       "android": {
@@ -1144,73 +1134,49 @@
       },
       "note": "iOS runs a timed ease; Android runs a spring (0.257 s, bounce 0.32)."
     },
-    "jumpExit": {
-      "status": "unresolved",
-      "description": "The jump-to-bottom button leaving.",
-      "differs": [
-        "kind"
-      ],
-      "reducedMotion": {
-        "kind": "fade",
-        "basis": "derived"
-      },
-      "ios": {
-        "symbol": "ChatMotion.reflow, in JumpToBottomOverlay",
-        "source": "Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:193",
-        "value": {
-          "duration": 0.35,
-          "bounce": 0.0
-        }
-      },
-      "android": {
-        "symbol": "ChatAnimations.jumpExit",
-        "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:120",
-        "value": {
-          "duration": 0.15,
-          "easing": "fastOutLinearIn"
-        }
-      },
-      "note": "iOS leaves on the same reflow spring it enters on. ChatAnimations.kt cites an iOS easeIn(0.15) that iOS doesn't have at the pinned commit."
-    },
-    "slideShake": {
-      "status": "unresolved",
+    "SwipeMetrics.shakeDuration": {
+      "status": "missing",
       "description": "The slide-to-confirm thumb shaking on failure.",
+      "value": {
+        "duration": 0.4,
+        "easing": "linear"
+      },
       "reducedMotion": {
         "kind": "unchanged",
         "basis": "derived"
       },
       "ios": {
         "symbol": "SwipeMetrics.shakeDuration",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:110",
-        "value": {
-          "duration": 0.4,
-          "easing": "linear"
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:110"
       },
       "android": null,
       "note": "Easing not read from source; iOS drives the shake as keyframes. Decide the reduced-motion stand-in with the shake."
     },
-    "slideFailureTint": {
-      "status": "unresolved",
+    "SwipeMetrics.failureTintFade": {
+      "status": "missing",
       "description": "The failure tint fading onto the slide control.",
+      "value": {
+        "duration": 0.15,
+        "easing": "easeOut"
+      },
       "reducedMotion": {
         "kind": "unchanged",
         "basis": "derived"
       },
       "ios": {
         "symbol": "SwipeMetrics.failureTintFade",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:114",
-        "value": {
-          "duration": 0.15,
-          "easing": "easeOut"
-        }
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:114"
       },
       "android": null,
       "note": "Easing not read from source."
     },
-    "slideReduceMotionFade": {
-      "status": "unresolved",
+    "SwipeMetrics.reduceMotionFade": {
+      "status": "missing",
       "description": "The fade that replaces slide-to-confirm movement under Reduce Motion.",
+      "value": {
+        "duration": 0.2,
+        "easing": "easeInOut"
+      },
       "reducedMotion": {
         "kind": "unchanged",
         "basis": "implemented",
@@ -1219,10 +1185,6 @@
       "ios": {
         "symbol": "SwipeMetrics.reduceMotionFade",
         "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:66",
-        "value": {
-          "duration": 0.2,
-          "easing": "easeInOut"
-        },
         "easingAt": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeControl.swift:283,289"
       },
       "android": null,
@@ -1230,7 +1192,7 @@
     }
   },
   "delays": {
-    "fromTypingTextDelay": {
+    "ChatMotion.fromTypingTextDelay": {
       "status": "agreed",
       "description": "How long a message from the typing bubble keeps its text hidden.",
       "value": 0.058,
@@ -1247,36 +1209,37 @@
         "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:59"
       }
     },
-    "deliveredDelay": {
-      "status": "unresolved",
+    "ChatMotion.deliveredDelay": {
+      "status": "missing",
       "description": "The shortest wait before Delivered appears under a sent message.",
+      "value": 0.7,
+      "decision": "2026-08-26",
       "reducedMotion": {
         "kind": "unchanged",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.deliveredDelay",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:233",
-        "value": 0.7
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:233"
       },
       "android": null,
       "note": "A floor: iOS also waits for server confirmation. No Android constant found."
     },
-    "slideFailureHold": {
-      "status": "unresolved",
+    "SwipeMetrics.failureHold": {
+      "status": "missing",
       "description": "How long the slide control holds its failure state.",
+      "value": 0.6,
       "reducedMotion": {
         "kind": "unchanged",
         "basis": "derived"
       },
       "ios": {
         "symbol": "SwipeMetrics.failureHold",
-        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:116",
-        "value": 0.6
+        "source": "FlipcashUI/Sources/FlipcashUI/Views/Controls/SwipeMetrics.swift:116"
       },
       "android": null
     },
-    "trayLabelInDelay": {
+    "TrayMotion.labelInDelay": {
       "status": "ios-only",
       "description": "The wait before a tray label arrives.",
       "value": 0.045,
@@ -1292,7 +1255,7 @@
     }
   },
   "scales": {
-    "insertion": {
+    "ChatMotion.insertionScale": {
       "status": "agreed",
       "description": "A bubble's starting scale as it is inserted.",
       "value": 0.9,
@@ -1309,7 +1272,7 @@
         "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:27"
       }
     },
-    "insertionRise": {
+    "ChatMotion.insertionRise": {
       "status": "agreed",
       "description": "How far below its slot an appended row starts, as a share of the room its arrival makes.",
       "value": 0.35,
@@ -1327,7 +1290,7 @@
         "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:30"
       }
     },
-    "reactionEnter": {
+    "ChatMotion.reactionEnterScale": {
       "status": "agreed",
       "description": "A reaction pill's starting scale.",
       "value": 0.4,
@@ -1344,7 +1307,7 @@
         "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:141"
       }
     },
-    "reactionExit": {
+    "ChatMotion.reactionExitScale": {
       "status": "agreed",
       "description": "A reaction pill's ending scale.",
       "value": 0.6,
@@ -1361,65 +1324,67 @@
         "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:145"
       }
     },
-    "delivered": {
-      "status": "unresolved",
+    "ChatMotion.deliveredScale": {
+      "status": "missing",
       "description": "Delivered's starting scale.",
+      "value": 0.95,
       "reducedMotion": {
         "kind": "identity",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.deliveredScale",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:194",
-        "value": 0.95
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:194"
       },
       "android": null
     },
-    "deliveredExit": {
-      "status": "unresolved",
+    "ChatMotion.deliveredExitScale": {
+      "status": "missing",
       "description": "Delivered's ending scale as Read replaces it.",
+      "value": 0.9,
       "reducedMotion": {
         "kind": "identity",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.deliveredExitScale",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:196",
-        "value": 0.9
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:196"
       },
       "android": null
     },
-    "readEnter": {
-      "status": "unresolved",
+    "ChatMotion.readEnterScale": {
+      "status": "missing",
       "description": "Read's starting scale.",
+      "value": 0.9,
       "reducedMotion": {
         "kind": "identity",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.readEnterScale",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:198",
-        "value": 0.9
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:198"
       },
       "android": null
     },
-    "swap": {
-      "status": "unresolved",
+    "ChatMotion.swapScale": {
+      "status": "missing",
       "description": "The bottom bar's starting scale as it swaps states.",
+      "value": 0.95,
       "reducedMotion": {
         "kind": "identity",
         "basis": "derived"
       },
       "ios": {
         "symbol": "ChatMotion.swapScale",
-        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:200",
-        "value": 0.95
+        "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatMotion.swift:200"
       },
       "android": null
     },
-    "press": {
-      "status": "unresolved",
+    "Metrics.buttonPressScale": {
+      "status": "missing",
       "description": "A pressed control's scale.",
+      "value": 0.95,
+      "decision": "2026-11-19",
       "reducedMotion": {
         "kind": "dim",
         "opacity": 0.7,
@@ -1428,46 +1393,24 @@
       },
       "ios": {
         "symbol": "Metrics.buttonPressScale",
-        "source": "FlipcashUI/Sources/FlipcashUI/Metrics.swift:29",
-        "value": 0.95
+        "source": "FlipcashUI/Sources/FlipcashUI/Metrics.swift:29"
       },
       "android": null,
       "houseStandard": "motion lens rule 16 (decision 2026-11-19): press shrinks to 0.95 over 0.2 s, bounce 0; dims to 0.7 under Reduce Motion"
-    },
-    "jump": {
-      "status": "unresolved",
-      "description": "The jump-to-bottom button's starting and ending scale.",
-      "differs": [
-        "value"
-      ],
-      "reducedMotion": {
-        "kind": "identity",
-        "basis": "derived"
-      },
-      "ios": {
-        "symbol": "JumpToBottomOverlay (opacity only)",
-        "source": "Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188",
-        "value": 1.0
-      },
-      "android": {
-        "symbol": "ChatAnimations.jumpScale",
-        "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:117",
-        "value": 0.8
-      },
-      "note": "iOS doesn't scale the button: the comment at ConversationBottomBar.swift:188 says a glass effect under a scale effect drew a shrunken copy of the screen."
     }
   },
   "typography": {
     "typeface": {
-      "status": "unresolved",
+      "status": "drift",
       "description": "The face every style draws with.",
+      "value": "system",
       "differs": [
         "value"
       ],
+      "decision": "2026-10-14",
       "ios": {
         "symbol": "FontBook (UIFont.systemFont / Font.system)",
-        "source": "FlipcashUI/Sources/FlipcashUI/Theme/FontBook.swift:58,96",
-        "value": "system"
+        "source": "FlipcashUI/Sources/FlipcashUI/Theme/FontBook.swift:58,96"
       },
       "android": {
         "symbol": "Avenir",
@@ -1478,75 +1421,70 @@
       "houseStandard": "design-decisions.md 2026-10-14: system fonts, SF Pro on iOS and Roboto on Android; Avenir retired"
     },
     "styles": {
-      "displayExtraLarge": {
-        "status": "unresolved",
+      "appDisplayExtraLarge": {
+        "status": "drift",
         "description": "The largest amount display.",
+        "value": {
+          "size": 74,
+          "weight": 600
+        },
         "differs": [
-          "declaredWeight"
+          "weight"
         ],
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appDisplayExtraLarge",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:12",
-          "value": {
-            "size": 74,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "displayExtraLarge",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:50-53",
+          "declaredAs": "FontWeight.Bold",
           "value": {
             "size": 74,
-            "lineHeight": null,
-            "declaredWeight": 700,
-            "renderedWeight": 600
+            "weight": 700
           },
-          "declaredAs": "FontWeight.Bold"
+          "renderedWeight": 600
         },
         "note": "Android declares Bold, which Avenir draws with its Demi face (Platform.android.kt:47-48), so both render 600 today. Under Roboto, Bold draws 700."
       },
-      "displayLarge": {
-        "status": "unresolved",
+      "appDisplayLarge": {
+        "status": "drift",
         "description": "Large amount display.",
+        "value": {
+          "size": 55,
+          "weight": 600
+        },
         "differs": [
-          "declaredWeight"
+          "weight"
         ],
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appDisplayLarge",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:13",
-          "value": {
-            "size": 55,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "displayLarge",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:55-58",
+          "declaredAs": "FontWeight.Bold",
           "value": {
             "size": 55,
-            "lineHeight": null,
-            "declaredWeight": 700,
-            "renderedWeight": 600
+            "weight": 700
           },
-          "declaredAs": "FontWeight.Bold"
+          "renderedWeight": 600
         },
         "note": "Android declares Bold, which Avenir draws with its Demi face (Platform.android.kt:47-48), so both render 600 today. Under Roboto, Bold draws 700."
       },
-      "displayMedium": {
+      "appDisplayMedium": {
         "status": "agreed",
         "description": "Medium amount display.",
         "value": {
           "size": 40,
-          "lineHeight": null,
-          "declaredWeight": 600,
-          "renderedWeight": 600
+          "weight": 600
         },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appDisplayMedium",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:14",
@@ -1555,390 +1493,317 @@
         "android": {
           "symbol": "displayMedium",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:61-64",
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "renderedWeight": 600
         }
       },
-      "displayCompact": {
-        "status": "unresolved",
+      "appDisplayCompact": {
+        "status": "drift",
         "description": "Compact amount display.",
+        "value": {
+          "size": 30,
+          "weight": 600
+        },
         "differs": [
-          "declaredWeight"
+          "weight"
         ],
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appDisplayCompact",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:15",
-          "value": {
-            "size": 30,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "displayCompact",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:67-70",
+          "declaredAs": "FontWeight.Bold",
           "value": {
             "size": 30,
-            "lineHeight": null,
-            "declaredWeight": 700,
-            "renderedWeight": 600
+            "weight": 700
           },
-          "declaredAs": "FontWeight.Bold"
+          "renderedWeight": 600
         },
         "note": "Android declares Bold, which Avenir draws with its Demi face (Platform.android.kt:47-48), so both render 600 today. Under Roboto, Bold draws 700. iOS has this style in SwiftUI only."
       },
-      "displaySmall": {
-        "status": "unresolved",
+      "appDisplaySmall": {
+        "status": "agreed",
         "description": "Small display.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 24,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appDisplaySmall",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:16",
-          "value": {
-            "size": 24,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "displaySmall",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:72-76",
-          "value": {
-            "size": 24,
-            "lineHeight": 36,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "lineHeight": 36,
+          "renderedWeight": 600
         }
       },
-      "displayExtraSmall": {
-        "status": "unresolved",
+      "appDisplayXS": {
+        "status": "agreed",
         "description": "Extra-small display.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 20,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appDisplayXS",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:17",
-          "value": {
-            "size": 20,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "displayExtraSmall",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:78-82",
-          "value": {
-            "size": 20,
-            "lineHeight": 26,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "lineHeight": 26,
+          "renderedWeight": 600
         }
       },
-      "titleLarge": {
-        "status": "unresolved",
+      "appTitleLarge": {
+        "status": "drift",
         "description": "Large screen title.",
+        "value": {
+          "size": 33.05,
+          "weight": 600
+        },
         "differs": [
-          "lineHeight",
-          "declaredWeight"
+          "weight"
         ],
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTitleLarge",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:21",
-          "value": {
-            "size": 33.05,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "screenTitleLarge",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:91-95",
+          "declaredAs": "FontWeight.Bold",
           "value": {
             "size": 33.05,
-            "lineHeight": 24,
-            "declaredWeight": 700,
-            "renderedWeight": 600
+            "weight": 700
           },
-          "declaredAs": "FontWeight.Bold"
+          "lineHeight": 24,
+          "renderedWeight": 600
         },
         "note": "Android declares Bold, which Avenir draws with its Demi face (Platform.android.kt:47-48), so both render 600 today. Under Roboto, Bold draws 700."
       },
-      "title": {
-        "status": "unresolved",
+      "appTitle": {
+        "status": "agreed",
         "description": "Screen title.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 20,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTitle",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:25",
-          "value": {
-            "size": 20,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "FlipcashDesignSystem screenTitle = displayExtraSmall",
           "source": "apps/flipcash/shared/theme/src/commonMain/kotlin/com/flipcash/app/theme/internal/FlipcashDesignSystem.kt:145-146",
-          "value": {
-            "size": 20,
-            "lineHeight": 26,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "lineHeight": 26,
+          "renderedWeight": 600
         },
         "note": "Flipcash's Android theme points screenTitle at displayExtraSmall; ui/theme's own screenTitle (Type.kt:84-88) is 18/24."
       },
-      "barButton": {
-        "status": "unresolved",
+      "appBarButton": {
+        "status": "missing",
         "description": "Navigation bar button label.",
+        "value": {
+          "size": 18,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appBarButton",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:26",
-          "value": {
-            "size": 18,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": null
       },
-      "textExtraLarge": {
-        "status": "unresolved",
+      "appTextXL": {
+        "status": "missing",
         "description": "Extra-large text.",
+        "value": {
+          "size": 22,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextXL",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:28",
-          "value": {
-            "size": 22,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": null
       },
-      "textLarge": {
-        "status": "unresolved",
+      "appTextLarge": {
+        "status": "agreed",
         "description": "Large text.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 20,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextLarge",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:29",
-          "value": {
-            "size": 20,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "textLarge",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:98-102",
-          "value": {
-            "size": 20,
-            "lineHeight": 26,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "lineHeight": 26,
+          "renderedWeight": 600
         }
       },
-      "textMedium": {
-        "status": "unresolved",
+      "appTextMedium": {
+        "status": "agreed",
         "description": "Medium text.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 16,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextMedium",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:30",
-          "value": {
-            "size": 16,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "textMedium",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:104-108",
-          "value": {
-            "size": 16,
-            "lineHeight": 20,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "lineHeight": 20,
+          "renderedWeight": 600
         }
       },
-      "textSmall": {
-        "status": "unresolved",
+      "appTextSmall": {
+        "status": "agreed",
         "description": "Small text.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 14,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextSmall",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:31",
-          "value": {
-            "size": 14,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": {
           "symbol": "textSmall",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:110-115",
-          "value": {
-            "size": 14,
-            "lineHeight": 18,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
-          "declaredAs": "FontWeight.SemiBold"
+          "declaredAs": "FontWeight.SemiBold",
+          "lineHeight": 18,
+          "renderedWeight": 600
         }
       },
-      "textMessage": {
-        "status": "unresolved",
+      "appTextMessage": {
+        "status": "agreed",
         "description": "The message style outside the chat transcript.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 16,
+          "weight": 500
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextMessage",
-          "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:32",
-          "value": {
-            "size": 16,
-            "lineHeight": null,
-            "declaredWeight": 500,
-            "renderedWeight": 500
-          }
+          "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:32"
         },
         "android": {
           "symbol": "textMessage",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:118-122",
-          "value": {
-            "size": 16,
-            "lineHeight": 20,
-            "declaredWeight": 500,
-            "renderedWeight": 500
-          },
-          "declaredAs": "FontWeight.Medium"
+          "declaredAs": "FontWeight.Medium",
+          "lineHeight": 20,
+          "renderedWeight": 500
         }
       },
-      "textBody": {
-        "status": "unresolved",
+      "appTextBody": {
+        "status": "missing",
         "description": "Body text.",
+        "value": {
+          "size": 16,
+          "weight": 400
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextBody",
-          "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:33",
-          "value": {
-            "size": 16,
-            "lineHeight": null,
-            "declaredWeight": 400,
-            "renderedWeight": 400
-          }
+          "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:33"
         },
         "android": null
       },
-      "heading": {
-        "status": "unresolved",
+      "appTextHeading": {
+        "status": "missing",
         "description": "Small section heading.",
+        "value": {
+          "size": 12,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextHeading",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:34",
-          "value": {
-            "size": 12,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": null
       },
-      "caption": {
-        "status": "unresolved",
+      "appTextCaption": {
+        "status": "agreed",
         "description": "Caption.",
-        "differs": [
-          "lineHeight"
-        ],
+        "value": {
+          "size": 12,
+          "weight": 500
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextCaption",
-          "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:35",
-          "value": {
-            "size": 12,
-            "lineHeight": null,
-            "declaredWeight": 500,
-            "renderedWeight": 500
-          }
+          "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:35"
         },
         "android": {
           "symbol": "caption",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:125-129",
-          "value": {
-            "size": 12,
-            "lineHeight": 18,
-            "declaredWeight": 500,
-            "renderedWeight": 500
-          },
-          "declaredAs": "FontWeight.Medium"
+          "declaredAs": "FontWeight.Medium",
+          "lineHeight": 18,
+          "renderedWeight": 500
         },
         "note": "The House Standard lists an open question: iOS's UIKit caption draws Demi (AppFonts.swift:66, FontBook.swift:116)."
       },
-      "accessKey": {
-        "status": "unresolved",
+      "appTextAccessKey": {
+        "status": "missing",
         "description": "Access key characters.",
+        "value": {
+          "size": 9,
+          "weight": 600
+        },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appTextAccessKey",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:37",
-          "value": {
-            "size": 9,
-            "lineHeight": null,
-            "declaredWeight": 600,
-            "renderedWeight": 600
-          },
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
         "android": null
       },
-      "keyboard": {
+      "appKeyboard": {
         "status": "agreed",
         "description": "Amount keypad digits.",
         "value": {
           "size": 30,
-          "lineHeight": null,
-          "declaredWeight": 400,
-          "renderedWeight": 400
+          "weight": 400
         },
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "appKeyboard",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:23"
@@ -1946,38 +1811,38 @@
         "android": {
           "symbol": "keyboard",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:145-148",
-          "declaredAs": "FontWeight.Normal"
+          "declaredAs": "FontWeight.Normal",
+          "renderedWeight": 400
         }
       },
-      "chatBody": {
-        "status": "unresolved",
+      "ChatStyle.body": {
+        "status": "drift",
         "description": "Message text inside a chat bubble.",
+        "value": {
+          "size": 17,
+          "weight": 400,
+          "lineHeight": 22
+        },
         "differs": [
           "size",
-          "lineHeight",
-          "declaredWeight",
-          "renderedWeight"
+          "weight",
+          "lineHeight"
         ],
+        "decision": "2026-10-14",
         "ios": {
           "symbol": "ChatStyle.bodySize / bodyWeight / bodyLineHeight",
-          "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatStyle.swift:32-36",
-          "value": {
-            "size": 17,
-            "lineHeight": 22,
-            "declaredWeight": 400,
-            "renderedWeight": 400
-          }
+          "source": "FlipcashUI/Sources/FlipcashUI/Chat/ChatStyle.swift:32-36"
         },
         "android": {
           "symbol": "textMessage",
           "source": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt:118-122",
+          "declaredAs": "FontWeight.Medium",
           "value": {
             "size": 16,
-            "lineHeight": 20,
-            "declaredWeight": 500,
-            "renderedWeight": 500
+            "weight": 500,
+            "lineHeight": 20
           },
-          "declaredAs": "FontWeight.Medium"
+          "renderedWeight": 500
         },
         "note": "Android renders chat bubbles in textMessage (Type.kt:117 comment). Several Android screens override textMedium to 17/22 (CurrencySendScreen.kt:386, ChoiceRow.kt:87); Type.kt has no 17 sp style."
       }
@@ -1985,7 +1850,7 @@
   },
   "haptics": {
     "press": {
-      "status": "unresolved",
+      "status": "missing",
       "description": "A finger lands on a control that reacts to being held, such as the slide-to-confirm thumb.",
       "ios": {
         "feedback": "UIImpactFeedbackGenerator(style: .soft), intensity 1.0",
@@ -1997,7 +1862,7 @@
       "android": null
     },
     "release": {
-      "status": "unresolved",
+      "status": "missing",
       "description": "The finger lifts without committing.",
       "ios": {
         "feedback": "UIImpactFeedbackGenerator(style: .rigid), intensity 0.175",
@@ -2027,7 +1892,7 @@
       "note": "Android's one slide haptic fires on commit, not on press or release."
     },
     "failure": {
-      "status": "unresolved",
+      "status": "missing",
       "description": "A committed action fails.",
       "ios": {
         "feedback": "UINotificationFeedbackGenerator .error",
@@ -2106,5 +1971,72 @@
       },
       "houseStandard": "motion lens rule 17: one haptic per event, fired on the event; prepare the generator ahead of the threshold"
     }
-  }
+  },
+  "androidExtras": [
+    {
+      "symbol": "ChatAnimations.jumpEnter",
+      "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:116",
+      "asWritten": {
+        "dampingRatio": 0.75,
+        "stiffness": 439
+      },
+      "value": {
+        "duration": 0.3,
+        "bounce": 0.25
+      },
+      "description": "The jump-to-bottom button appearing.",
+      "ios": "iOS fades the button on ChatMotion.reflow, opacity only (Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188-193). The comment there says a glass effect under a scale effect drew a shrunken copy of the screen.",
+      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
+    },
+    {
+      "symbol": "ChatAnimations.jumpExit",
+      "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:120",
+      "value": {
+        "duration": 0.15,
+        "easing": "fastOutLinearIn"
+      },
+      "description": "The jump-to-bottom button leaving.",
+      "ios": "iOS fades the button on ChatMotion.reflow, opacity only (Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188-193). The comment there says a glass effect under a scale effect drew a shrunken copy of the screen.",
+      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
+    },
+    {
+      "symbol": "ChatAnimations.jumpScale",
+      "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:117",
+      "value": 0.8,
+      "description": "The jump-to-bottom button's starting and ending scale.",
+      "ios": "iOS fades the button on ChatMotion.reflow, opacity only (Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188-193). The comment there says a glass effect under a scale effect drew a shrunken copy of the screen."
+    },
+    {
+      "symbol": "ChatAnimations.badgeEnter",
+      "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:124-125",
+      "description": "The jump button's unread badge appearing.",
+      "asWritten": {
+        "dampingRatio": 0.6,
+        "stiffness": 631
+      },
+      "value": {
+        "duration": 0.25,
+        "bounce": 0.4,
+        "delay": 0.06
+      },
+      "ios": "iOS shows the badge without animation (JumpToBottomButtonView, FlipcashUI/Sources/FlipcashUI/Chat/JumpToBottomModel.swift:35).",
+      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
+    },
+    {
+      "symbol": "ChatAnimations.badgeBump",
+      "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:128-129",
+      "description": "The badge bumping when its count goes up.",
+      "asWritten": {
+        "dampingRatio": 0.6,
+        "stiffness": 631
+      },
+      "value": {
+        "duration": 0.25,
+        "bounce": 0.4,
+        "scale": 1.15
+      },
+      "ios": "iOS shows the badge without animation (JumpToBottomButtonView, FlipcashUI/Sources/FlipcashUI/Chat/JumpToBottomModel.swift:35).",
+      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
+    }
+  ]
 }
