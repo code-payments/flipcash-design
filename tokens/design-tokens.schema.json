@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/code-payments/flipcash-design/tokens/design-tokens.schema.json",
   "title": "Flipcash design tokens",
-  "description": "Motion, type and haptic tokens both apps check themselves against. Keys and values are iOS's, which carry the House Standard's decisions. See the Design tokens section of the README.",
+  "description": "Motion, haptic, type and color tokens both apps check themselves against. iOS names motion and haptics; Android names type and color (see keyedBy). Every value is iOS's, which carries the House Standard's decisions. See the Design tokens section of the README.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,6 +10,7 @@
     "sources",
     "units",
     "tolerance",
+    "keyedBy",
     "springModel",
     "easing",
     "reducedMotionKinds",
@@ -19,6 +20,7 @@
     "delays",
     "scales",
     "typography",
+    "colors",
     "haptics",
     "androidExtras"
   ],
@@ -113,7 +115,8 @@
         "duration",
         "bounce",
         "scale",
-        "size"
+        "size",
+        "alpha"
       ],
       "properties": {
         "duration": {
@@ -131,6 +134,47 @@
         "size": {
           "type": "number",
           "minimum": 0
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "keyedBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "springs",
+        "timings",
+        "delays",
+        "scales",
+        "haptics",
+        "typography",
+        "colors"
+      ],
+      "description": "Which platform's constant names each group's keys. Values are always iOS's.",
+      "properties": {
+        "springs": {
+          "const": "ios"
+        },
+        "timings": {
+          "const": "ios"
+        },
+        "delays": {
+          "const": "ios"
+        },
+        "scales": {
+          "const": "ios"
+        },
+        "haptics": {
+          "const": "ios"
+        },
+        "typography": {
+          "const": "android"
+        },
+        "colors": {
+          "const": "android"
         }
       }
     },
@@ -452,20 +496,126 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "description",
         "typeface",
-        "styles"
+        "styles",
+        "noAndroidName"
       ],
       "properties": {
+        "description": {
+          "type": "string"
+        },
         "typeface": {
           "$ref": "#/$defs/typefaceToken"
         },
         "styles": {
           "type": "object",
           "additionalProperties": {
-            "$ref": "#/$defs/typeStyleToken"
+            "allOf": [
+              {
+                "$ref": "#/$defs/typeStyleToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "agreed",
+                      "drift",
+                      "android-only"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "noAndroidName": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/typeStyleToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "missing"
+                    ]
+                  }
+                }
+              }
+            ]
           },
           "propertyNames": {
             "pattern": "^(app[A-Z][A-Za-z0-9]*|ChatStyle\\.body)$"
+          }
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "appearance",
+        "description",
+        "slots",
+        "noAndroidName"
+      ],
+      "properties": {
+        "appearance": {
+          "const": "dark"
+        },
+        "description": {
+          "type": "string"
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/colorToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "agreed",
+                      "drift",
+                      "android-only"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+          }
+        },
+        "noAndroidName": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/colorToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "missing"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^((ChatStyle|Sentiment)\\.)?[a-z][A-Za-z0-9]*$"
           }
         }
       }
@@ -548,6 +698,11 @@
     "scaleValue": {
       "type": "number",
       "exclusiveMinimum": 0
+    },
+    "colorValue": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{8}$",
+      "description": "#RRGGBBAA, sRGB. Red, green and blue compare exactly; alpha within tolerance.alpha steps of 1/255."
     },
     "typeStyleValue": {
       "type": "object",
@@ -646,7 +801,7 @@
             "implemented",
             "derived"
           ],
-          "description": "implemented: iOS branches on Reduce Motion for this token, at the cited source. derived: iOS has no Reduce Motion branch for this token, so the stand-in is read from motion lens rule 15; tests skip it."
+          "description": "implemented: shipping code does this, at the cited source. derived: read from motion lens rule 15 and not built anywhere yet; tests skip it."
         },
         "opacity": {
           "type": "number",
@@ -708,9 +863,10 @@
         "agreed",
         "drift",
         "missing",
-        "ios-only"
+        "ios-only",
+        "android-only"
       ],
-      "description": "`value` is always the iOS value: iOS carries the House Standard's decisions. agreed: Android ships the same value. drift: Android has a constant for this and it differs; its value sits in `android.value`, and `differs` names the fields. missing: Android has the surface but no constant for this. ios-only: the surface exists only on iOS."
+      "description": "`value` is always the iOS value: iOS carries the House Standard's decisions. Names follow the top-level keyedBy map. agreed: Android ships the same value. drift: Android has a constant for this and it differs; its value sits in `android.value`, and `differs` names the fields. missing: Android has the surface but no named constant for this. ios-only: the surface exists only on iOS. android-only: Android has this name and iOS has none; there is no top-level value, Android's sits in `android.value` and is not compared."
     },
     "springToken": {
       "type": "object",
@@ -718,7 +874,6 @@
       "required": [
         "status",
         "description",
-        "value",
         "ios",
         "android",
         "reducedMotion"
@@ -758,34 +913,41 @@
           "description": "The date of the docs/design-decisions.md row this value traces to."
         },
         "ios": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "symbol",
-            "source"
-          ],
-          "properties": {
-            "symbol": {
-              "type": "string",
-              "description": "The iOS constant. For every token but ChatStyle.body it equals the token's key."
+          "anyOf": [
+            {
+              "type": "null"
             },
-            "source": {
-              "$ref": "#/$defs/source"
-            },
-            "declaredAs": {
-              "type": "string"
-            },
-            "easingAt": {
-              "type": "string",
-              "description": "Where the easing is applied, when that isn't the constant's own line."
-            },
-            "faces": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
-          }
+          ]
         },
         "android": {
           "anyOf": [
@@ -867,6 +1029,56 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -959,7 +1171,6 @@
       "required": [
         "status",
         "description",
-        "value",
         "ios",
         "android",
         "reducedMotion"
@@ -999,34 +1210,41 @@
           "description": "The date of the docs/design-decisions.md row this value traces to."
         },
         "ios": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "symbol",
-            "source"
-          ],
-          "properties": {
-            "symbol": {
-              "type": "string",
-              "description": "The iOS constant. For every token but ChatStyle.body it equals the token's key."
+          "anyOf": [
+            {
+              "type": "null"
             },
-            "source": {
-              "$ref": "#/$defs/source"
-            },
-            "declaredAs": {
-              "type": "string"
-            },
-            "easingAt": {
-              "type": "string",
-              "description": "Where the easing is applied, when that isn't the constant's own line."
-            },
-            "faces": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
-          }
+          ]
         },
         "android": {
           "anyOf": [
@@ -1128,6 +1346,56 @@
           "if": {
             "properties": {
               "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
                 "const": "agreed"
               }
             }
@@ -1216,7 +1484,6 @@
       "required": [
         "status",
         "description",
-        "value",
         "ios",
         "android",
         "reducedMotion"
@@ -1256,34 +1523,41 @@
           "description": "The date of the docs/design-decisions.md row this value traces to."
         },
         "ios": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "symbol",
-            "source"
-          ],
-          "properties": {
-            "symbol": {
-              "type": "string",
-              "description": "The iOS constant. For every token but ChatStyle.body it equals the token's key."
+          "anyOf": [
+            {
+              "type": "null"
             },
-            "source": {
-              "$ref": "#/$defs/source"
-            },
-            "declaredAs": {
-              "type": "string"
-            },
-            "easingAt": {
-              "type": "string",
-              "description": "Where the easing is applied, when that isn't the constant's own line."
-            },
-            "faces": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
-          }
+          ]
         },
         "android": {
           "anyOf": [
@@ -1337,6 +1611,56 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -1429,7 +1753,6 @@
       "required": [
         "status",
         "description",
-        "value",
         "ios",
         "android",
         "reducedMotion"
@@ -1469,34 +1792,41 @@
           "description": "The date of the docs/design-decisions.md row this value traces to."
         },
         "ios": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "symbol",
-            "source"
-          ],
-          "properties": {
-            "symbol": {
-              "type": "string",
-              "description": "The iOS constant. For every token but ChatStyle.body it equals the token's key."
+          "anyOf": [
+            {
+              "type": "null"
             },
-            "source": {
-              "$ref": "#/$defs/source"
-            },
-            "declaredAs": {
-              "type": "string"
-            },
-            "easingAt": {
-              "type": "string",
-              "description": "Where the easing is applied, when that isn't the constant's own line."
-            },
-            "faces": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
-          }
+          ]
         },
         "android": {
           "anyOf": [
@@ -1550,6 +1880,56 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -1642,7 +2022,6 @@
       "required": [
         "status",
         "description",
-        "value",
         "ios",
         "android"
       ],
@@ -1681,34 +2060,41 @@
           "description": "The date of the docs/design-decisions.md row this value traces to."
         },
         "ios": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "symbol",
-            "source"
-          ],
-          "properties": {
-            "symbol": {
-              "type": "string",
-              "description": "The iOS constant. For every token but ChatStyle.body it equals the token's key."
+          "anyOf": [
+            {
+              "type": "null"
             },
-            "source": {
-              "$ref": "#/$defs/source"
-            },
-            "declaredAs": {
-              "type": "string"
-            },
-            "easingAt": {
-              "type": "string",
-              "description": "Where the easing is applied, when that isn't the constant's own line."
-            },
-            "faces": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
-          }
+          ]
         },
         "android": {
           "anyOf": [
@@ -1770,6 +2156,340 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "colorToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/colorValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "useSite": {
+                  "$ref": "#/$defs/source",
+                  "description": "One place this color is drawn, on the same surface as the other platform's useSite. A pairing needs both."
+                },
+                "light": {
+                  "$ref": "#/$defs/colorValue",
+                  "description": "iOS's light appearance. Recorded, not compared: Android ships dark only."
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "useSite": {
+                  "$ref": "#/$defs/source",
+                  "description": "One place this color is drawn, on the same surface as the other platform's useSite. A pairing needs both."
+                },
+                "definedAs": {
+                  "type": "string",
+                  "description": "The constant the slot is assigned from."
+                },
+                "definedAt": {
+                  "$ref": "#/$defs/source"
+                },
+                "value": {
+                  "$ref": "#/$defs/colorValue"
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {
@@ -1862,7 +2582,6 @@
       "required": [
         "status",
         "description",
-        "value",
         "ios",
         "android"
       ],
@@ -1904,34 +2623,41 @@
           "description": "The date of the docs/design-decisions.md row this value traces to."
         },
         "ios": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "symbol",
-            "source"
-          ],
-          "properties": {
-            "symbol": {
-              "type": "string",
-              "description": "The iOS constant. For every token but ChatStyle.body it equals the token's key."
+          "anyOf": [
+            {
+              "type": "null"
             },
-            "source": {
-              "$ref": "#/$defs/source"
-            },
-            "declaredAs": {
-              "type": "string"
-            },
-            "easingAt": {
-              "type": "string",
-              "description": "Where the easing is applied, when that isn't the constant's own line."
-            },
-            "faces": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
             }
-          }
+          ]
         },
         "android": {
           "anyOf": [
@@ -1982,6 +2708,56 @@
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {
