@@ -443,16 +443,59 @@
     },
     "reducedMotionSignal": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "status",
+        "decision",
         "description",
         "ios",
         "android"
       ],
       "properties": {
         "status": {
-          "const": "open",
-          "description": "Neither app has settled which Android setting stands for Reduce Motion."
+          "const": "decided"
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "description": {
+          "type": "string"
+        },
+        "ios": {
+          "type": "object",
+          "required": [
+            "symbol"
+          ]
+        },
+        "android": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symbol",
+            "rule",
+            "source"
+          ],
+          "properties": {
+            "symbol": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1,
+              "description": "When Android plays the stand-ins."
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
         }
       }
     },
@@ -801,7 +844,7 @@
             "implemented",
             "derived"
           ],
-          "description": "implemented: shipping code does this, at the cited source. derived: read from motion lens rule 15 and not built anywhere yet; tests skip it."
+          "description": "implemented: shipping code does this, at the cited source. derived: taken from motion lens rule 15 (decision 2026-11-29) and not built in either app yet; tests skip it until one does."
         },
         "opacity": {
           "type": "number",
@@ -810,6 +853,9 @@
         },
         "identityValue": {
           "type": "number"
+        },
+        "note": {
+          "type": "string"
         },
         "ios": {
           "$ref": "#/$defs/source"
@@ -2437,6 +2483,18 @@
         },
         "note": {
           "type": "string"
+        },
+        "pairedBy": {
+          "enum": [
+            "surface",
+            "value"
+          ],
+          "description": "How the two platforms' colors were paired. surface, the default: each side's useSite draws the same surface. value: the two names carry the same role and value but are drawn on different surfaces; the note says where."
+        },
+        "androidName": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "In colors.noAndroidName: the CodeTheme slot Android adds for this iOS color, as decided. Until it exists the token stays missing."
         }
       },
       "allOf": [
@@ -2572,6 +2630,40 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "pairedBy"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "agreed",
+                  "drift"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "androidName"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision"
+            ],
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
           }
         }
       ]
@@ -2926,15 +3018,61 @@
       "additionalProperties": false,
       "required": [
         "symbol",
+        "status",
         "source",
         "description",
         "value",
         "ios"
       ],
-      "description": "An Android constant with no iOS token. Not compared.",
+      "description": "An Android constant with no iOS token of its own.",
       "properties": {
         "symbol": {
           "type": "string"
+        },
+        "status": {
+          "enum": [
+            "drift",
+            "open"
+          ],
+          "description": "drift: decided; Android changes this constant to match `target`. Until then its test compares the constant with `value`, as for a token drift. open: no decision yet; not compared."
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "note"
+          ],
+          "description": "What Android changes the constant to: an iOS token this file holds, or a plain value.",
+          "properties": {
+            "token": {
+              "type": "string",
+              "pattern": "^(springs|timings|delays|scales)\\.(ChatMotion|SwipeMetrics|TrayMotion|Metrics)\\.[a-z][A-Za-z0-9]*$"
+            },
+            "value": {
+              "type": "number"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "token"
+              ]
+            },
+            {
+              "required": [
+                "value"
+              ]
+            }
+          ]
         },
         "source": {
           "$ref": "#/$defs/source"
@@ -2957,7 +3095,40 @@
         "note": {
           "type": "string"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decision",
+              "target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "open"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }

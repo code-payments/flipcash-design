@@ -138,7 +138,8 @@
     "unchanged": "The token only changes opacity or color, or is a wait. Keep it."
   },
   "reducedMotionSignal": {
-    "status": "open",
+    "status": "decided",
+    "decision": "2026-11-29",
     "description": "What turns the reducedMotion stand-ins on.",
     "ios": {
       "symbol": "UIAccessibility.isReduceMotionEnabled / \\.accessibilityReduceMotion",
@@ -146,10 +147,11 @@
     },
     "android": {
       "symbol": "ANIMATOR_DURATION_SCALE",
+      "rule": "ANIMATOR_DURATION_SCALE == 0",
       "source": "ui/core/src/androidMain/kotlin/com/getcode/ui/core/AnimationScale.kt:11-27",
-      "note": "Scales tween durations by the system animator scale and snaps at 0. There is no stand-in short of 0."
+      "note": "Today Android scales tween durations by this setting, and at 0 every animation ends at once. Compose reads the setting into the MotionDurationScale of each window's recomposer, and an animation under a scale of 0 finishes on its first frame, a stand-in's fade included. A stand-in has to run under its own MotionDurationScale of 1 to play."
     },
-    "note": "Android needs a rule for when its stand-ins apply. Neither platform reads the signal in one place today."
+    "note": "Android treats an animator duration scale of 0 as Reduce Motion and plays the stand-ins instead of ending each animation at once. Neither app reads the signal in one place today."
   },
   "springs": {
     "ChatMotion.insertion": {
@@ -186,8 +188,9 @@
       },
       "decision": "2026-08-26",
       "reducedMotion": {
-        "kind": "fade",
-        "basis": "derived"
+        "kind": "noBounce",
+        "basis": "derived",
+        "note": "The spring already has bounce 0, so Reduce Motion changes nothing here."
       },
       "ios": {
         "symbol": "ChatMotion.reflow",
@@ -595,7 +598,7 @@
       },
       "decision": "2026-08-26",
       "reducedMotion": {
-        "kind": "fade",
+        "kind": "noBounce",
         "basis": "derived"
       },
       "ios": {
@@ -614,8 +617,9 @@
       },
       "decision": "2026-08-26",
       "reducedMotion": {
-        "kind": "fade",
-        "basis": "derived"
+        "kind": "noBounce",
+        "basis": "derived",
+        "note": "The spring already has bounce 0, so Reduce Motion changes nothing here."
       },
       "ios": {
         "symbol": "ChatMotion.keyboardScroll",
@@ -652,7 +656,7 @@
       },
       "decision": "2026-08-26",
       "reducedMotion": {
-        "kind": "fade",
+        "kind": "noBounce",
         "basis": "derived"
       },
       "ios": {
@@ -817,8 +821,9 @@
       },
       "decision": "2026-10-27",
       "reducedMotion": {
-        "kind": "fade",
-        "basis": "derived"
+        "kind": "noBounce",
+        "basis": "derived",
+        "note": "The spring already has bounce 0, so Reduce Motion changes nothing here."
       },
       "ios": {
         "symbol": "TrayMotion.resize",
@@ -1429,7 +1434,7 @@
     }
   },
   "typography": {
-    "description": "Keys are Android's Typography slots as Flipcash resolves them: ui/theme's codeTypography (ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt) with screenTitle overridden (apps/flipcash/shared/theme/src/commonMain/kotlin/com/flipcash/app/theme/internal/FlipcashDesignSystem.kt:144-147). Values are iOS's. noAndroidName holds iOS styles that no Android slot carries, keyed by their iOS name.",
+    "description": "Keys are Android's Typography slots as Flipcash resolves them: ui/theme's codeTypography (ui/theme/src/commonMain/kotlin/com/getcode/theme/Type.kt) with screenTitle overridden (apps/flipcash/shared/theme/src/commonMain/kotlin/com/flipcash/app/theme/internal/FlipcashDesignSystem.kt:144-147). Values are iOS's. noAndroidName holds iOS styles that no Android slot carries, keyed by their iOS name. Android's line heights stay recorded, not compared, until Android moves to the system face (decision 2026-11-29).",
     "typeface": {
       "status": "drift",
       "description": "The face every style draws with.",
@@ -1624,7 +1629,7 @@
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/AppFonts.swift:21",
           "declaredAs": ".bold, mapped to .semibold by FontBook.appWeight"
         },
-        "note": "Android declares Bold, which Avenir draws with its Demi face (Platform.android.kt:47-48), so both render 600 today. Under Roboto, Bold draws 700."
+        "note": "Android declares Bold, which Avenir draws with its Demi face (Platform.android.kt:47-48), so both render 600 today. Under Roboto, Bold draws 700. Android's line height (24) is shorter than its size (33.05), so a title that wraps onto two lines overlaps itself (Type.kt:91-95). Fix it on Android whatever happens to line heights."
       },
       "screenTitle": {
         "status": "agreed",
@@ -1926,7 +1931,7 @@
           "definedAt": "apps/flipcash/shared/theme/src/commonMain/kotlin/com/flipcash/app/theme/internal/FlipcashDesignSystem.kt:32"
         },
         "ios": null,
-        "note": "Android's INFO banner draws brandLight (BottomBarContainer.kt:438); iOS's info banner is bannerInfo (#252526). Pairing to confirm."
+        "note": "Android's info banner draws brandLight today (BottomBarContainer.kt:438). It moves to a new bannerInfo slot (colors.noAndroidName.bannerInfo, decision 2026-11-29)."
       },
       "brandSubtle": {
         "status": "android-only",
@@ -2367,27 +2372,19 @@
         "note": "The amount before it is typed. Android's textTertiary is a different color; see that token."
       },
       "border": {
-        "status": "drift",
-        "description": "A row separator.",
-        "value": "#FFFFFF1A",
-        "differs": [
-          "value"
-        ],
+        "status": "android-only",
+        "description": "CodeTheme.colors.border.",
+        "decision": "2026-11-29",
         "android": {
           "symbol": "border",
           "source": "apps/flipcash/shared/theme/src/commonMain/kotlin/com/flipcash/app/theme/internal/FlipcashDesignSystem.kt:121",
           "value": "#FFFFFF14",
           "definedAs": "White08",
           "definedAt": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Color.kt:28",
-          "useSite": "apps/flipcash/features/messenger/src/main/kotlin/com/flipcash/app/messenger/internal/request/RequestDeck.kt:496"
+          "useSite": "apps/flipcash/shared/phone/src/main/kotlin/com/flipcash/app/phone/components/PhoneInputField.kt:130"
         },
-        "ios": {
-          "symbol": "rowSeparator",
-          "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:43,103",
-          "light": "#3C3C434A",
-          "useSite": "Flipcash/Core/Screens/PaymentRequest/PaymentRequestDeck.swift:512"
-        },
-        "note": "On the request card iOS draws this edge with rowSeparator, which Android's divider already matches. The fix may be to draw with divider rather than change border."
+        "ios": null,
+        "note": "Android draws border at ten sites in nine files. On the request card (RequestDeck.kt:357, :496) iOS draws rowSeparator, which divider already matches, so that edge moves to divider. On the phone field iOS draws Metrics.inputFieldStrokeColor(false), textSecondary at 30% (Metrics.swift:35-40), which has no color name. So border has no iOS pair."
       },
       "divider": {
         "status": "agreed",
@@ -2405,7 +2402,8 @@
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:43,103",
           "light": "#3C3C434A",
           "useSite": "Flipcash/Core/Screens/Conversation/MentionSuggestionList.swift:80"
-        }
+        },
+        "note": "Android's request card edge (RequestDeck.kt:357, :496) moves from border to divider (decision 2026-11-29). That is a use-site change, which a value test doesn't see."
       },
       "dividerVariant": {
         "status": "android-only",
@@ -2555,17 +2553,29 @@
         "note": "Same value as bannerThemed. Android's SUCCESS banner reads bannerThemed, which is paired with iOS's bannerSuccess."
       },
       "scrim": {
-        "status": "android-only",
-        "description": "CodeTheme.colors.scrim.",
+        "status": "drift",
+        "description": "A scrim.",
+        "value": "#00000099",
+        "differs": [
+          "value"
+        ],
+        "decision": "2026-11-29",
+        "pairedBy": "value",
         "android": {
           "symbol": "scrim",
           "source": "apps/flipcash/shared/theme/src/commonMain/kotlin/com/flipcash/app/theme/internal/FlipcashDesignSystem.kt:134",
           "value": "#00000066",
           "definedAs": "Black40",
-          "definedAt": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Color.kt:30"
+          "definedAt": "ui/theme/src/commonMain/kotlin/com/getcode/theme/Color.kt:30",
+          "useSite": "ui/navigation/src/commonMain/kotlin/com/getcode/navigation/scrim/Scrim.kt:83"
         },
-        "ios": null,
-        "note": "Android dims the bill with scrim (Scrim.kt:83); iOS dims it with a raw black 60% (BillOverlayView.swift:120) and uses its scrim only on ScanScreen.swift:219. Pairing to confirm."
+        "ios": {
+          "symbol": "scrim",
+          "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:54,109",
+          "light": "#0000004D",
+          "useSite": "Flipcash/Core/Screens/Main/ScanScreen.swift:219"
+        },
+        "note": "Paired by value, not by surface. Android's scrim dims the bill (Scrim.kt:83). iOS dims the bill with a raw black 60% (BillOverlayView.swift:120) and draws its scrim only on the scan screen; both are black 60%. Android also draws scrim at InWindowBottomSheet.kt:119, ModalBottomSheetSceneStrategy.kt:328, BottomBarContainer.kt:144, TopBarContainer.kt:62 and ChatPhotoStack.kt:179, so moving it to 60% darkens those too."
       },
       "chat.incomingBubble.background": {
         "status": "drift",
@@ -2728,13 +2738,14 @@
         "description": "The subtle button's capsule.",
         "value": "#FFFFFF1A",
         "decision": "2026-11-19",
+        "androidName": "actionSecondary",
         "android": null,
         "ios": {
           "symbol": "actionSecondary",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:33,107",
           "light": "#78788029"
         },
-        "note": "Android's Filled10 button is raw White10 (#FFFFFF1A, CodeButton.kt:135): the same value, no CodeTheme name."
+        "note": "Android's Filled10 button is raw White10 (#FFFFFF1A, CodeButton.kt:135): the same value, no CodeTheme name. Android adds a CodeTheme slot under this name (decision 2026-11-29). It has the value only as the raw constant White10 (Color.kt:25). Android's action slot is the gray behind the bill's pill buttons, not a primary fill, so this slot is not action's secondary."
       },
       "textActionSecondaryDisabled": {
         "status": "missing",
@@ -2751,13 +2762,15 @@
         "status": "missing",
         "description": "The info banner (colorset backgroundSecondary).",
         "value": "#252526FF",
+        "decision": "2026-11-29",
+        "androidName": "bannerInfo",
         "android": null,
         "ios": {
           "symbol": "bannerInfo",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:37",
           "light": "#F2F2F7FF"
         },
-        "note": "Android's INFO banner draws brandLight (#303031). Pairing to confirm; see brandLight."
+        "note": "Android's info banner draws brandLight (#303031) today (BottomBarContainer.kt:438). Android adds a bannerInfo slot at this value, beside bannerError and bannerThemed."
       },
       "backgroundSecondary": {
         "status": "missing",
@@ -2774,13 +2787,15 @@
         "status": "missing",
         "description": "A card or row fill.",
         "value": "#FFFFFF0D",
+        "decision": "2026-11-29",
+        "androidName": "backgroundRow",
         "android": null,
         "ios": {
           "symbol": "backgroundRow",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:42,102",
           "light": "#74748014"
         },
-        "note": "Android's Filled05 button and the details card use raw White05 (#FFFFFF0C, CodeButton.kt:144, TransactionDetailsContent.kt:357): within tolerance, no CodeTheme name."
+        "note": "Android's Filled05 button and the details card use raw White05 (#FFFFFF0C, CodeButton.kt:144, TransactionDetailsContent.kt:357): within tolerance, no CodeTheme name. Android adds a CodeTheme slot under this name. It has the value only as the raw constant White05 (Color.kt:27)."
       },
       "coverPlaceholder": {
         "status": "missing",
@@ -2797,46 +2812,43 @@
         "status": "missing",
         "description": "A subtle fill.",
         "value": "#FFFFFF14",
+        "decision": "2026-11-29",
+        "androidName": "fillSubtle",
         "android": null,
         "ios": {
           "symbol": "fillSubtle",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:48,106",
           "light": "#7676801F"
-        }
+        },
+        "note": "Android adds a CodeTheme slot under this name. It has the value only as the raw constant White08 (Color.kt:28)."
       },
       "fillControl": {
         "status": "missing",
         "description": "A control's fill.",
         "value": "#FFFFFF1A",
+        "decision": "2026-11-29",
+        "androidName": "fillControl",
         "android": null,
         "ios": {
           "symbol": "fillControl",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:50,107",
           "light": "#78788029"
-        }
+        },
+        "note": "Android adds a CodeTheme slot under this name. It has the value only as the raw constant White10 (Color.kt:25)."
       },
       "fillSelected": {
         "status": "missing",
         "description": "A selected fill.",
         "value": "#FFFFFF33",
+        "decision": "2026-11-29",
+        "androidName": "fillSelected",
         "android": null,
         "ios": {
           "symbol": "fillSelected",
           "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:52,108",
           "light": "#78788033"
-        }
-      },
-      "scrim": {
-        "status": "missing",
-        "description": "A scrim.",
-        "value": "#00000099",
-        "android": null,
-        "ios": {
-          "symbol": "scrim",
-          "source": "FlipcashUI/Sources/FlipcashUI/Theme/Colors.swift:54,109",
-          "light": "#0000004D"
         },
-        "note": "Android's scrim dims the bill; iOS's scrim is used only on ScanScreen.swift:219. Pairing to confirm; see scrim."
+        "note": "Android adds a CodeTheme slot under this name. It has the value only as the raw constant White20 (Color.kt:26)."
       },
       "checkmarkBackground": {
         "status": "missing",
@@ -3154,7 +3166,14 @@
   "androidExtras": [
     {
       "symbol": "ChatAnimations.jumpEnter",
+      "status": "drift",
+      "decision": "2026-11-29",
+      "target": {
+        "token": "springs.ChatMotion.reflow",
+        "note": "Opacity only, no scale."
+      },
       "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:116",
+      "description": "The jump-to-bottom button appearing.",
       "asWritten": {
         "dampingRatio": 0.75,
         "stiffness": 439
@@ -3163,30 +3182,42 @@
         "duration": 0.3,
         "bounce": 0.25
       },
-      "description": "The jump-to-bottom button appearing.",
       "ios": "iOS fades the button on ChatMotion.reflow, opacity only (Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188-193). The comment there says a glass effect under a scale effect drew a shrunken copy of the screen.",
       "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
     },
     {
       "symbol": "ChatAnimations.jumpExit",
+      "status": "drift",
+      "decision": "2026-11-29",
+      "target": {
+        "token": "springs.ChatMotion.reflow",
+        "note": "Opacity only, no scale."
+      },
       "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:120",
+      "description": "The jump-to-bottom button leaving.",
       "value": {
         "duration": 0.15,
         "easing": "fastOutLinearIn"
       },
-      "description": "The jump-to-bottom button leaving.",
       "ios": "iOS fades the button on ChatMotion.reflow, opacity only (Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188-193). The comment there says a glass effect under a scale effect drew a shrunken copy of the screen.",
       "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
     },
     {
       "symbol": "ChatAnimations.jumpScale",
+      "status": "drift",
+      "decision": "2026-11-29",
+      "target": {
+        "value": 1,
+        "note": "No scale: the button fades on ChatMotion.reflow."
+      },
       "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:117",
-      "value": 0.8,
       "description": "The jump-to-bottom button's starting and ending scale.",
+      "value": 0.8,
       "ios": "iOS fades the button on ChatMotion.reflow, opacity only (Flipcash/Core/Screens/Conversation/ConversationBottomBar.swift:188-193). The comment there says a glass effect under a scale effect drew a shrunken copy of the screen."
     },
     {
       "symbol": "ChatAnimations.badgeEnter",
+      "status": "open",
       "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:124-125",
       "description": "The jump button's unread badge appearing.",
       "asWritten": {
@@ -3199,10 +3230,11 @@
         "delay": 0.06
       },
       "ios": "iOS shows the badge without animation (JumpToBottomButtonView, FlipcashUI/Sources/FlipcashUI/Chat/JumpToBottomModel.swift:35).",
-      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
+      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit. Still open, to decide by feel: iOS could animate the badge without the glass problem that kept the button from scaling."
     },
     {
       "symbol": "ChatAnimations.badgeBump",
+      "status": "open",
       "source": "apps/flipcash/shared/chat-ui/src/commonMain/kotlin/com/flipcash/shared/chat/ui/ChatAnimations.kt:128-129",
       "description": "The badge bumping when its count goes up.",
       "asWritten": {
@@ -3215,7 +3247,7 @@
         "scale": 1.15
       },
       "ios": "iOS shows the badge without animation (JumpToBottomButtonView, FlipcashUI/Sources/FlipcashUI/Chat/JumpToBottomModel.swift:35).",
-      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit."
+      "note": "ChatAnimations.kt's comment for this constant cites an iOS spring that iOS doesn't have at the pinned commit. Still open, to decide by feel: iOS could animate the badge without the glass problem that kept the button from scaling."
     }
   ]
 }
