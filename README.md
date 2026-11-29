@@ -77,7 +77,8 @@ Names depend on the group. The top-level `keyedBy` map says which platform names
   `background`, `chat.outgoingBubble.background`), with the iOS constant in `ios.symbol`. An iOS
   style or color that no Android slot carries sits in the group's `noAndroidName` map, keyed by its
   iOS name (`appTextBody`, `actionSecondary`). `ChatStyle.body` is one of these, and stands for three
-  constants (`bodySize`, `bodyWeight`, `bodyLineHeight`).
+  constants (`bodySize`, `bodyWeight`, `bodyLineHeight`). Where a decision row has Android add a
+  slot for one, `androidName` gives the slot's name, and the token stays `missing` until it exists.
 
 A shared name doesn't make a pair. A type or color token joins the two sides only where both draw it
 on the same surface, and each side's `useSite` cites that surface. Some names mean different things
@@ -121,11 +122,14 @@ changes the feel.
   `arrival`, `threshold`), each with the feedback each app fires and the call sites.
 - **Reduced motion**: every spring, timing, delay and scale has a `reducedMotion` stand-in, whose
   `kind` is a key of `reducedMotionKinds`. `basis: implemented` cites the iOS code that branches on
-  Reduce Motion for that token. `derived` means iOS has no such branch, so the stand-in comes from
-  motion lens rule 15. Which Android setting stands for Reduce Motion is still `open`, in
-  `reducedMotionSignal`.
-- **`androidExtras`** lists Android constants with no iOS token, such as the jump-to-bottom badge's
-  springs, with what iOS does on that surface instead. Nothing compares them.
+  Reduce Motion for that token. `derived` means neither app builds it yet, so the stand-in comes
+  from motion lens rule 15. `reducedMotionSignal` says what turns the stand-ins on: on Android, an
+  animator duration scale of 0. Compose finishes every animation on its first frame under that
+  scale, so a stand-in has to run under its own `MotionDurationScale` of 1.
+- **`androidExtras`** lists Android constants with no iOS token, with what iOS does on that surface
+  instead. A `drift` entry has a decision and a `target`, an iOS token or a plain value, that
+  Android changes the constant to. The jump-to-bottom button's entries target `ChatMotion.reflow`
+  with no scale. An `open` entry, such as the badge's springs, has no decision yet.
 
 ### How the apps use it
 
@@ -156,10 +160,13 @@ motion and the key for type and color.
     can't open or close unnoticed.
   - `android-only`: the slot equals `android.value`, as for a drift.
   - `ios-only`: skipped.
+  - `androidExtras`: a `drift` entry's constant equals its `value` until the fix, as for a token
+    drift. The fix removes the entry here first, then the Android PR changes the constant. An
+    `open` entry isn't compared.
 - `paired` haptics: the helper for the event fires the listed feedback, where the test can observe
   it.
 - `reducedMotion`: iOS checks the `basis: implemented` stand-ins, since each cites its code. Android
-  checks none until `reducedMotionSignal` is decided, and neither app checks a `derived` one.
+  checks none until its code reads `reducedMotionSignal`, and neither app checks a `derived` one.
 
 The table has to cover the file both ways. A token the platform should check with no table entry
 fails, and so does a table entry with no token. A new constant then needs a token before the test
