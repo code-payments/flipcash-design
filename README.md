@@ -42,7 +42,7 @@ Then run `/mcp` and authenticate the `figma` server. Your Figma account needs ac
 | `skills/critique` | `/flipcash-design:critique`: review a PR, branch, screen or Figma frame against the standard |
 | `skills/walkthrough` | `/flipcash-design:walkthrough`: a punch list of what drifted since the last walkthrough |
 | `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change |
-| `tokens/` | The motion, type and haptic values both apps test themselves against, and the schema that checks the file |
+| `tokens/` | The motion, type, color and haptic values both apps test themselves against, and the schema that checks the file |
 
 ## App repos
 
@@ -61,15 +61,29 @@ its own catalog and notes before the code-facing agents can work there.
 ## Design tokens
 
 `tokens/design-tokens.json` holds the values that have to match across the two apps: springs,
-timings, delays, scales, type styles and haptic events. `tokens/design-tokens.schema.json` (JSON
-Schema 2020-12) checks its shape. Each token cites the source line it was read from, at the commits
-listed under `sources`.
+timings, delays, scales, type styles, colors and haptic events. `tokens/design-tokens.schema.json`
+(JSON Schema 2020-12) checks its shape. Each token cites the source line it was read from, at the
+commits listed under `sources`.
 
-The file follows iOS. Most calls in `docs/design-decisions.md` were made on the iOS app, so a
-token's key is its iOS constant (`ChatMotion.corner`, `Metrics.buttonPressScale`, `appTextMedium`)
-and its `value` is the iOS value. `ChatStyle.body` stands for three constants (`bodySize`,
-`bodyWeight`, `bodyLineHeight`). Haptics are keyed by event, since iOS names no event constants. A
-token tied to a decision row carries the row's date in `decision`.
+Values follow iOS. Most calls in `docs/design-decisions.md` were made on the iOS app, so a token's
+`value` is what iOS ships, and where Android differs, Android changes. A token tied to a decision row
+carries the row's date in `decision`.
+
+Names depend on the group. The top-level `keyedBy` map says which platform names each one:
+
+- **Motion and haptics** are keyed by the iOS constant (`ChatMotion.corner`,
+  `Metrics.buttonPressScale`). Haptics are keyed by event, since iOS names no event constants.
+- **Type and color** are keyed by Android's `CodeTheme` slot as Flipcash resolves it (`textMedium`,
+  `background`, `chat.outgoingBubble.background`), with the iOS constant in `ios.symbol`. An iOS
+  style or color that no Android slot carries sits in the group's `noAndroidName` map, keyed by its
+  iOS name (`appTextBody`, `actionSecondary`). `ChatStyle.body` is one of these, and stands for three
+  constants (`bodySize`, `bodyWeight`, `bodyLineHeight`).
+
+A shared name doesn't make a pair. A type or color token joins the two sides only where both draw it
+on the same surface, and each side's `useSite` cites that surface. Some names mean different things
+on each side. Android's `action` is the gray fill of the bill's pill buttons, and iOS's fills the
+filled button style, so the two stay apart. iOS's `textTertiary` pairs with Android's `textPlaceholder`, not with
+Android's `textTertiary`.
 
 ### What a token says
 
@@ -77,12 +91,13 @@ token tied to a decision row carries the row's date in `decision`.
 |---|---|
 | `agreed` | Android ships `value` too. |
 | `drift` | Android has a constant for this and it differs. Its value sits in `android.value`, and `differs` names the fields. |
-| `missing` | Android has the surface but no constant for this, such as the press scale. |
+| `missing` | Android has the surface but no constant for this, such as the press scale. Every `noAndroidName` entry is `missing`. |
 | `ios-only` | Only iOS has the surface, such as the tray. |
+| `android-only` | An Android type or color slot with no iOS counterpart. It has no `value`, since iOS ships none; Android's sits in `android.value`. |
 | `paired` | Haptics only: both apps fire on this event today, each with its own API. |
 
-`drift` and `missing` are Android work. Moving Android to `value` and setting the token to `agreed`
-land together. A change to an iOS value lands with its token edit, and with a decision row when it
+`drift` and `missing` are Android work, and the conformance test below sets the order a drift
+closes in. A change to an iOS value lands with its token edit, and with a decision row when it
 changes the feel.
 
 - **Springs** are a duration in seconds and a bounce from 0 up to 1, the form SwiftUI's
@@ -96,7 +111,12 @@ changes the feel.
   Semibold. Line height is part of `value` only where iOS sets one. Elsewhere iOS leaves it to the
   face, and Android's line height is recorded in `android.lineHeight` without being compared.
   Android's test compares the weight its code declares. `android.renderedWeight` records the face
-  that draws, since Avenir draws Bold with its Demi face.
+  that draws, since Avenir draws Bold with its Demi face. Android sources cite `codeTypography` in
+  `ui/theme`'s `Type.kt`, with the `screenTitle` override from `FlipcashDesignSystem.kt`.
+- **Colors** are `#RRGGBBAA` in sRGB, from iOS's dark appearance, since Android ships dark only.
+  iOS's light value sits in `ios.light` and isn't compared. Red, green and blue compare exactly, and
+  alpha within `tolerance.alpha` steps of 1/255. Android sources cite `FlipcashDesignSystem.kt`,
+  where Flipcash sets its slots, rather than the `ui/theme` defaults it replaces.
 - **Haptics** are named events (`press`, `release`, `commit`, `failure`, `reject`, `tick`,
   `arrival`, `threshold`), each with the feedback each app fires and the call sites.
 - **Reduced motion**: every spring, timing, delay and scale has a `reducedMotion` stand-in, whose
@@ -116,11 +136,16 @@ apps' constants from it can come later.
 
 ### The conformance test
 
-Each app gets one test that loads its copy of the file and walks a table mapping token keys to the
-app's own constants. On iOS it fits in `FlipcashTests` beside the chat tests, and on Android in a
-host-side unit test. The platform PRs settle exactly where.
+Each app gets one test that loads its copy of the file and walks a table mapping each token to one
+of the app's own constants. On iOS it fits in `FlipcashTests` beside the chat tests, and on Android
+in a host-side unit test. The platform PRs settle exactly where.
 
-- **iOS** checks every token's constant against `value`, within `tolerance`.
+The test finds its constant through the group's `keyedBy`. iOS looks a token up by its key in the
+motion and haptic groups, and by `ios.symbol` in type and color. Android uses `android.symbol` for
+motion and the key for type and color.
+
+- **iOS** checks every token that has an iOS constant against `value`, within `tolerance`, and skips
+  `android-only`.
 - **Android**, per status:
   - `agreed`: the constant, converted to duration and bounce for a spring, equals `value`.
   - `drift`: the constant equals `android.value`. This keeps the file true to the code. To close a
@@ -129,6 +154,7 @@ host-side unit test. The platform PRs settle exactly where.
   - `missing`: the test keeps a list of the keys it expects to be missing. It fails when the file
     has a `missing` token the list lacks, and when a listed key is no longer `missing`, so a gap
     can't open or close unnoticed.
+  - `android-only`: the slot equals `android.value`, as for a drift.
   - `ios-only`: skipped.
 - `paired` haptics: the helper for the event fires the listed feedback, where the test can observe
   it.
