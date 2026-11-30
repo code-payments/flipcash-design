@@ -103,7 +103,7 @@ The code for each row is in the iOS implementation notes.
 
 - Airplane mode after a list has loaded, then open each data-driven screen: a message and a working retry, never an endless spinner or a blank.
 - A very bad network on a submit: field locked, spinner, checkmark, one request on a double tap, button re-enabled after a failure.
-- The largest accessibility text size: nothing clips or overlaps. On iOS the chat transcript uses a fixed-size font and will not scale; note it as a finding, do not fix it in a design PR.
+- The largest accessibility text size: nothing clips or overlaps, the chat transcript included.
 - The longest real display name, group title, currency name and wallet address in the row, the title bar and the dialog title.
 - VoiceOver: an inline error is read right after its field; a toast is announced; a dialog reads its title before its buttons.
 - Cold launch after a force quit with a warm cache, screen-recorded: the first frame shows the selected currency and the stored rows, not USD and an empty list.
