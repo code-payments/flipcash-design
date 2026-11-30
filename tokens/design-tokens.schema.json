@@ -1,0 +1,3134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/code-payments/flipcash-design/tokens/design-tokens.schema.json",
+  "title": "Flipcash design tokens",
+  "description": "Motion, haptic, type and color tokens both apps check themselves against. iOS names motion and haptics; Android names type and color (see keyedBy). Every value is iOS's, which carries the House Standard's decisions. See the Design tokens section of the README.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "sources",
+    "units",
+    "tolerance",
+    "keyedBy",
+    "springModel",
+    "easing",
+    "reducedMotionKinds",
+    "reducedMotionSignal",
+    "springs",
+    "timings",
+    "delays",
+    "scales",
+    "typography",
+    "colors",
+    "haptics",
+    "androidExtras"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "const": 1
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "houseStandard",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "houseStandard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "ios": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "android": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "commit"
+          ],
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "bounce",
+        "scale",
+        "size",
+        "alpha"
+      ],
+      "properties": {
+        "duration": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bounce": {
+          "type": "number",
+          "minimum": 0
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "keyedBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "springs",
+        "timings",
+        "delays",
+        "scales",
+        "haptics",
+        "typography",
+        "colors"
+      ],
+      "description": "Which platform's constant names each group's keys. Values are always iOS's.",
+      "properties": {
+        "springs": {
+          "const": "ios"
+        },
+        "timings": {
+          "const": "ios"
+        },
+        "delays": {
+          "const": "ios"
+        },
+        "scales": {
+          "const": "ios"
+        },
+        "haptics": {
+          "const": "ios"
+        },
+        "typography": {
+          "const": "android"
+        },
+        "colors": {
+          "const": "android"
+        }
+      }
+    },
+    "springModel": {
+      "type": "object"
+    },
+    "easing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linear",
+        "easeOut",
+        "easeIn",
+        "easeInOut",
+        "fastOutSlowIn",
+        "linearOutSlowIn",
+        "fastOutLinearIn"
+      ],
+      "properties": {
+        "linear": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "easeOut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "easeIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "easeInOut": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "fastOutSlowIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "linearOutSlowIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "fastOutLinearIn": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ios",
+            "android",
+            "bezier"
+          ],
+          "properties": {
+            "ios": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "android": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bezier": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "reducedMotionKinds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fade",
+        "noBounce",
+        "dim",
+        "identity",
+        "unchanged"
+      ],
+      "properties": {
+        "fade": {
+          "type": "string"
+        },
+        "noBounce": {
+          "type": "string"
+        },
+        "dim": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "unchanged": {
+          "type": "string"
+        }
+      }
+    },
+    "reducedMotionSignal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "decision",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "const": "decided"
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "description": {
+          "type": "string"
+        },
+        "ios": {
+          "type": "object",
+          "required": [
+            "symbol"
+          ]
+        },
+        "android": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symbol",
+            "rule",
+            "source"
+          ],
+          "properties": {
+            "symbol": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1,
+              "description": "When Android plays the stand-ins."
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "springs": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/springToken"
+      },
+      "propertyNames": {
+        "pattern": "^(ChatMotion|SwipeMetrics|TrayMotion|Metrics)\\.[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/timingToken"
+      },
+      "propertyNames": {
+        "pattern": "^(ChatMotion|SwipeMetrics|TrayMotion|Metrics)\\.[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "delays": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/delayToken"
+      },
+      "propertyNames": {
+        "pattern": "^(ChatMotion|SwipeMetrics|TrayMotion|Metrics)\\.[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "scales": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/scaleToken"
+      },
+      "propertyNames": {
+        "pattern": "^(ChatMotion|SwipeMetrics|TrayMotion|Metrics)\\.[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "typeface",
+        "styles",
+        "noAndroidName"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "typeface": {
+          "$ref": "#/$defs/typefaceToken"
+        },
+        "styles": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/typeStyleToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "agreed",
+                      "drift",
+                      "android-only"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "noAndroidName": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/typeStyleToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "missing"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^(app[A-Z][A-Za-z0-9]*|ChatStyle\\.body)$"
+          }
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "appearance",
+        "description",
+        "slots",
+        "noAndroidName"
+      ],
+      "properties": {
+        "appearance": {
+          "const": "dark"
+        },
+        "description": {
+          "type": "string"
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/colorToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "agreed",
+                      "drift",
+                      "android-only"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+          }
+        },
+        "noAndroidName": {
+          "type": "object",
+          "additionalProperties": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/colorToken"
+              },
+              {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "missing"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^((ChatStyle|Sentiment)\\.)?[a-z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    },
+    "haptics": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/hapticToken"
+      },
+      "propertyNames": {
+        "pattern": "^[a-z][A-Za-z0-9]*$"
+      }
+    },
+    "androidExtras": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/androidExtra"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "string",
+      "pattern": "^[^:\\s][^:]*:[0-9]+(-[0-9]+)?(,[0-9]+(-[0-9]+)?)*$",
+      "description": "A path in the platform repo at its pinned commit, then a line, a range or a list of them."
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "springValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "bounce"
+      ],
+      "properties": {
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds. Compose stiffness = (2 * pi / duration)^2."
+        },
+        "bounce": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "Compose dampingRatio = 1 - bounce. Negative bounce (overdamped) is out of scope."
+        }
+      }
+    },
+    "timingValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration",
+        "easing"
+      ],
+      "properties": {
+        "duration": {
+          "$ref": "#/$defs/seconds"
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "easeOut",
+            "easeIn",
+            "easeInOut",
+            "fastOutSlowIn",
+            "linearOutSlowIn",
+            "fastOutLinearIn"
+          ],
+          "description": "A key of the top-level easing table. Tests match the name; the bezier points are informative."
+        },
+        "delay": {
+          "$ref": "#/$defs/seconds"
+        }
+      }
+    },
+    "scaleValue": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "colorValue": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{8}$",
+      "description": "#RRGGBBAA, sRGB. Red, green and blue compare exactly; alpha within tolerance.alpha steps of 1/255."
+    },
+    "typeStyleValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "weight"
+      ],
+      "properties": {
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "pt on iOS, sp on Android."
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 900,
+          "description": "In `value`, the weight iOS renders (after FontBook.appWeight). In `android.value`, the weight Android's code declares, which is what its test reads."
+        },
+        "lineHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Present only where iOS sets a line height. Where iOS leaves it to the face, it is not compared."
+        }
+      }
+    },
+    "hapticRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feedback",
+        "sites"
+      ],
+      "properties": {
+        "feedback": {
+          "type": "string",
+          "description": "The platform API and parameters fired for this event."
+        },
+        "sites": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "springAsWritten": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dampingRatio",
+        "stiffness"
+      ],
+      "properties": {
+        "dampingRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "stiffness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stiffnessConstant": {
+          "type": "string",
+          "description": "The Compose constant the code names, if any."
+        }
+      }
+    },
+    "reducedMotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "basis"
+      ],
+      "description": "What replaces this token when the platform's reduced-motion signal is on.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "fade",
+            "noBounce",
+            "dim",
+            "identity",
+            "unchanged"
+          ],
+          "description": "A key of the top-level reducedMotionKinds table."
+        },
+        "basis": {
+          "enum": [
+            "implemented",
+            "derived"
+          ],
+          "description": "implemented: shipping code does this, at the cited source. derived: taken from motion lens rule 15 (decision 2026-11-29) and not built in either app yet; tests skip it until one does."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "identityValue": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        },
+        "ios": {
+          "$ref": "#/$defs/source"
+        },
+        "android": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "dim"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "opacity"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "implemented"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "ios"
+                ]
+              },
+              {
+                "required": [
+                  "android"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "agreed",
+        "drift",
+        "missing",
+        "ios-only",
+        "android-only"
+      ],
+      "description": "`value` is always the iOS value: iOS carries the House Standard's decisions. Names follow the top-level keyedBy map. agreed: Android ships the same value. drift: Android has a constant for this and it differs; its value sits in `android.value`, and `differs` names the fields. missing: Android has the surface but no named constant for this. ios-only: the surface exists only on iOS. android-only: Android has this name and iOS has none; there is no top-level value, Android's sits in `android.value` and is not compared."
+    },
+    "springToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/springValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/springValue"
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "$ref": "#/$defs/springValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "timingToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/timingValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/timingValue"
+                    },
+                    {
+                      "$ref": "#/$defs/springValue"
+                    }
+                  ],
+                  "description": "Android runs some of these as springs; such a token lists kind in differs."
+                },
+                "asWritten": {
+                  "$ref": "#/$defs/springAsWritten"
+                },
+                "alsoAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "symbol",
+                      "source"
+                    ],
+                    "properties": {
+                      "symbol": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "$ref": "#/$defs/source"
+                      },
+                      "asWritten": {
+                        "$ref": "#/$defs/springAsWritten"
+                      },
+                      "value": {
+                        "oneOf": [
+                          {
+                            "$ref": "#/$defs/timingValue"
+                          },
+                          {
+                            "$ref": "#/$defs/springValue"
+                          }
+                        ],
+                        "description": "Android runs some of these as springs; such a token lists kind in differs."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "delayToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/seconds"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/seconds"
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "scaleToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android",
+        "reducedMotion"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/scaleValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/scaleValue"
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        },
+        "reducedMotion": {
+          "$ref": "#/$defs/reducedMotion"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "typeStyleToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/typeStyleValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "$ref": "#/$defs/typeStyleValue"
+                },
+                "lineHeight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "description": "Android's line height where iOS sets none. Recorded, not compared."
+                },
+                "renderedWeight": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 900,
+                  "description": "The weight of the face Android draws, after its font mapping. Recorded, not compared."
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "colorToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/colorValue"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "useSite": {
+                  "$ref": "#/$defs/source",
+                  "description": "One place this color is drawn, on the same surface as the other platform's useSite. A pairing needs both."
+                },
+                "light": {
+                  "$ref": "#/$defs/colorValue",
+                  "description": "iOS's light appearance. Recorded, not compared: Android ships dark only."
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "useSite": {
+                  "$ref": "#/$defs/source",
+                  "description": "One place this color is drawn, on the same surface as the other platform's useSite. A pairing needs both."
+                },
+                "definedAs": {
+                  "type": "string",
+                  "description": "The constant the slot is assigned from."
+                },
+                "definedAt": {
+                  "$ref": "#/$defs/source"
+                },
+                "value": {
+                  "$ref": "#/$defs/colorValue"
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        },
+        "pairedBy": {
+          "enum": [
+            "surface",
+            "value"
+          ],
+          "description": "How the two platforms' colors were paired. surface, the default: each side's useSite draws the same surface. value: the two names carry the same role and value but are drawn on different surfaces; the note says where."
+        },
+        "androidName": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "In colors.noAndroidName: the CodeTheme slot Android adds for this iOS color, as decided. Until it exists the token stays missing."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "pairedBy"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "agreed",
+                  "drift"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "androidName"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision"
+            ],
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "typefaceToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "agreed",
+            "drift"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string"
+        },
+        "differs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "duration",
+              "bounce",
+              "easing",
+              "delay",
+              "kind",
+              "value",
+              "size",
+              "weight",
+              "lineHeight"
+            ]
+          }
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "ios": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The iOS constant. In an iOS-keyed group, and in a noAndroidName map, it equals the token's key (ChatStyle.body excepted)."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "symbol",
+                "source"
+              ],
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "description": "The Android constant."
+                },
+                "source": {
+                  "$ref": "#/$defs/source"
+                },
+                "declaredAs": {
+                  "type": "string"
+                },
+                "easingAt": {
+                  "type": "string",
+                  "description": "Where the easing is applied, when that isn't the constant's own line."
+                },
+                "faces": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string",
+          "description": "What the House Standard says, quoted as evidence."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "android-only"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "ios": {
+                    "type": "null"
+                  },
+                  "android": {
+                    "type": "object",
+                    "required": [
+                      "value"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "else": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "ios": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "agreed"
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "object",
+                    "not": {
+                      "required": [
+                        "value"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "differs"
+            ],
+            "properties": {
+              "android": {
+                "type": "object",
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "missing",
+                  "ios-only"
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "not": {
+                  "required": [
+                    "differs"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "android": {
+                    "type": "null"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "hapticToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description",
+        "ios",
+        "android"
+      ],
+      "description": "A semantic event. iOS names no event constants, so the key is the event's name.",
+      "properties": {
+        "status": {
+          "enum": [
+            "paired",
+            "missing"
+          ],
+          "description": "paired: both apps fire a haptic on this event today, each with its own API; whether they feel alike is not judged. missing: iOS fires one and Android fires none."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ios": {
+          "$ref": "#/$defs/hapticRef"
+        },
+        "android": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hapticRef"
+            }
+          ]
+        },
+        "houseStandard": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "android": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "android": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "androidExtra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "symbol",
+        "status",
+        "source",
+        "description",
+        "value",
+        "ios"
+      ],
+      "description": "An Android constant with no iOS token of its own.",
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "drift",
+            "open"
+          ],
+          "description": "drift: decided; Android changes this constant to match `target`. Until then its test compares the constant with `value`, as for a token drift. open: no decision yet; not compared."
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "The date of the docs/design-decisions.md row this value traces to."
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "note"
+          ],
+          "description": "What Android changes the constant to: an iOS token this file holds, or a plain value.",
+          "properties": {
+            "token": {
+              "type": "string",
+              "pattern": "^(springs|timings|delays|scales)\\.(ChatMotion|SwipeMetrics|TrayMotion|Metrics)\\.[a-z][A-Za-z0-9]*$"
+            },
+            "value": {
+              "type": "number"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "token"
+              ]
+            },
+            {
+              "required": [
+                "value"
+              ]
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asWritten": {
+          "$ref": "#/$defs/springAsWritten"
+        },
+        "value": {
+          "description": "Android's value, converted to this file's units."
+        },
+        "ios": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What iOS does on this surface instead."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "drift"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decision",
+              "target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "open"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
