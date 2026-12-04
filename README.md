@@ -42,7 +42,7 @@ Then run `/mcp` and authenticate the `figma` server. Your Figma account needs ac
 | `skills/critique` | `/flipcash-design:critique`: review a PR, branch, screen or Figma frame against the standard |
 | `skills/walkthrough` | `/flipcash-design:walkthrough`: a punch list of what drifted since the last walkthrough |
 | `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change |
-| `tokens/` | The motion, type, color and haptic values both apps test themselves against, and the schema that checks the file |
+| `tokens/` | The motion, type, color, layout, icon, bleed and haptic values both apps test themselves against, and the schema that checks the file |
 
 ## App repos
 
@@ -54,20 +54,24 @@ The standard says what to build. Each app keeps its own record of how:
 
 When the plugin runs inside an app repo, the skills and agents read both files. Without them,
 `design-spec` and `critique` work from the Figma library alone, and the surveyor, carpenter and
-walkthrough stop. The iOS repo has both files. Android has neither yet (its
-`docs/architecture/07-design-system.md` describes the UI modules, not each component) and needs
-its own catalog and notes before the code-facing agents can work there.
+walkthrough stop. The iOS repo has both files. Android's design-docs PR (01 in the Android redesign
+plan) adds both; until it lands, Android has only `docs/architecture/07-design-system.md`, which
+describes the UI modules, not each component, and the code-facing agents can't work there.
 
 ## Design tokens
 
 `tokens/design-tokens.json` holds the values that have to match across the two apps: springs,
-timings, delays, scales, type styles, colors and haptic events. `tokens/design-tokens.schema.json`
-(JSON Schema 2020-12) checks its shape. Each token cites the source line it was read from, at the
-commits listed under `sources`.
+timings, delays, scales, type styles, colors in both appearances, layout metrics, the icon set, the
+bleed constants and haptic events. `tokens/design-tokens.schema.json` (JSON Schema 2020-12) checks
+its shape. Each token cites the source line it was read from, at the commits listed under `sources`.
+`sources.iosHandoff`, the top of the iOS redesign stack, is the commit for the light values and the
+chat, metrics, icons and bleed groups.
 
 Values follow iOS. Most calls in `docs/design-decisions.md` were made on the iOS app, so a token's
-`value` is what iOS ships, and where Android differs, Android changes. A token tied to a decision row
-carries the row's date in `decision`.
+`value` is what iOS ships, and where Android differs, Android changes. The exception is a value a
+decision keeps per platform, such as the button heights: Android's sits in `android.value`, or
+`android.rule` where no fixed value fits. A token tied to a decision row carries the row's date in
+`decision`.
 
 Names depend on the group. The top-level `keyedBy` map says which platform names each one:
 
@@ -79,12 +83,22 @@ Names depend on the group. The top-level `keyedBy` map says which platform names
   iOS name (`appTextBody`, `actionSecondary`). `ChatStyle.body` is one of these, and stands for three
   constants (`bodySize`, `bodyWeight`, `bodyLineHeight`). Where a decision row has Android add a
   slot for one, `androidName` gives the slot's name, and the token stays `missing` until it exists.
+- **Chat, metrics, icons and bleed** are keyed by the iOS constant as `Type.member`
+  (`ChatStyle.cardWidth`, `Metrics.buttonHeight`, `ListRowMetrics.margin`,
+  `BleedSettings.saturation`). A metric iOS keeps no constant for is keyed by the type that draws it
+  (`TextLinkButtonStyle.height`, `View.bottomEdgePadding`) and marked `compared` (below). Icons are
+  keyed by iOS's `Icon` case, and each value is the case's `rawValue` exactly as iOS declares it
+  (`central/Airplane`).
 
 A shared name doesn't make a pair. A type or color token joins the two sides only where both draw it
-on the same surface, and each side's `useSite` cites that surface. Some names mean different things
-on each side. Android's `action` is the gray fill of the bill's pill buttons, and iOS's fills the
-filled button style, so the two stay apart. iOS's `textTertiary` pairs with Android's `textPlaceholder`, not with
-Android's `textTertiary`.
+on the same surface, and each side's `useSite` cites that surface. Android is taking iOS's color role
+names (decision 2026-12-03), and until it has, some names mean different things on each side.
+A paired slot whose Android name differs carries the iOS name in `androidName` (`divider` becomes
+`rowSeparator`, `background` becomes `backgroundMain`), and Android's colour-foundation PR (02)
+renames it; the token keeps its key and status until then. Android's `action` is the gray fill of
+the bill's pill buttons, and iOS's fills the filled button style; Android renames its slot to
+`billPill` (its `androidName`) so iOS's role can take the name. iOS's `textTertiary` pairs with
+Android's `textPlaceholder`, not with Android's `textTertiary`.
 
 ### What a token says
 
@@ -114,10 +128,22 @@ changes the feel.
   Android's test compares the weight its code declares. `android.renderedWeight` records the face
   that draws, since Avenir draws Bold with its Demi face. Android sources cite `codeTypography` in
   `ui/theme`'s `Type.kt`, with the `screenTitle` override from `FlipcashDesignSystem.kt`.
-- **Colors** are `#RRGGBBAA` in sRGB, from iOS's dark appearance, since Android ships dark only.
-  iOS's light value sits in `ios.light` and isn't compared. Red, green and blue compare exactly, and
-  alpha within `tolerance.alpha` steps of 1/255. Android sources cite `FlipcashDesignSystem.kt`,
-  where Flipcash sets its slots, rather than the `ui/theme` defaults it replaces.
+  `typography.tabularDigits` lists the styles Android sets tabular figures on.
+- **Colors** are `#RRGGBBAA` in sRGB. `value` is iOS's dark appearance and `light` its light one,
+  and both are compared unless the token's `compared` narrows it. Red, green and blue compare
+  exactly, and alpha within `tolerance.alpha` steps of 1/255. Android sources cite
+  `FlipcashDesignSystem.kt`, where Flipcash sets its slots, rather than the `ui/theme` defaults it
+  replaces. `colors.stayDark` lists the surfaces drawn dark in either appearance, and
+  `colors.m3Roles` maps Material 3 color-scheme roles to an Android slot (`slot`, a `colors.slots`
+  key) or an iOS role Android adds (`role`, a `colors.noAndroidName` key), with the opaque surface
+  containers flattened over `background`. `primary` is the `role` `action`, iOS's primary fill, not
+  the bill-pill slot that becomes `billPill`.
+- **Chat, metrics and bleed** values are numbers (lengths in points on iOS and dp on Android), flags,
+  or lists such as a range. `light` holds a light-appearance value where it differs. They carry no
+  status.
+- **Icons** map each iOS `Icon` case to its `rawValue`, the asset's path in FlipcashUI's catalog
+  (`central/<Name>`). Android has no Central set yet; its central-icons PR (03) adds one as
+  `ic_central_<snake_case>` drawables behind a `CentralIcon` enum with iOS's case names.
 - **Haptics** are named events (`press`, `release`, `commit`, `failure`, `reject`, `tick`,
   `arrival`, `threshold`), each with the feedback each app fires and the call sites.
 - **Reduced motion**: every spring, timing, delay and scale has a `reducedMotion` stand-in, whose
@@ -145,8 +171,8 @@ of the app's own constants. On iOS it fits in `FlipcashTests` beside the chat te
 in a host-side unit test. The platform PRs settle exactly where.
 
 The test finds its constant through the group's `keyedBy`. iOS looks a token up by its key in the
-motion and haptic groups, and by `ios.symbol` in type and color. Android uses `android.symbol` for
-motion and the key for type and color.
+motion, haptic, chat, metrics, icons and bleed groups, and by `ios.symbol` in type and color. Android
+uses `android.symbol` for motion and the key for type and color.
 
 - **iOS** checks every token that has an iOS constant against `value`, within `tolerance`, and skips
   `android-only`.
@@ -167,10 +193,23 @@ motion and the key for type and color.
   it.
 - `reducedMotion`: iOS checks the `basis: implemented` stand-ins, since each cites its code. Android
   checks none until its code reads `reducedMotionSignal`, and neither app checks a `derived` one.
+- Colors in the light appearance: Android has no light scheme until its colour-foundation PR, so
+  until then its test compares `value` only.
+- Chat, metrics, icons and bleed: iOS checks each token against its constant, and for icons that
+  `Icon(rawValue:)` gives the keyed case. Android checks a token against `android.value` where
+  there is one and `value` otherwise, from the PR that adds its constant; until then the key sits
+  in the test's expected-missing list. `android.rule` isn't compared. For icons, from its
+  central-icons PR, Android checks that `CentralIcon` has each keyed case.
+- `compared` overrides the rules above for one token, per platform, and `reason` says why. `false`
+  means that platform's test has no constant to look the token up by (a private type, a literal, or a
+  value another token's constant already covers), so it skips the token and keeps no table entry or
+  expected-missing key for it. A list names the appearances a color is compared in:
+  `ChatStyle.sentText` is `["light"]` on iOS, whose dark value is Display P3 and has no exact sRGB
+  form. A platform `compared` leaves out follows its group's rule.
 
-The table has to cover the file both ways. A token the platform should check with no table entry
-fails, and so does a table entry with no token. A new constant then needs a token before the test
-passes.
+The table has to cover the file both ways. A token the platform should check (one `compared`
+doesn't mark `false` for it) with no table entry fails, and so does a table entry with no token. A
+new constant then needs a token before the test passes.
 
 ## Changing the standard
 

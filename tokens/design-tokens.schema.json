@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/code-payments/flipcash-design/tokens/design-tokens.schema.json",
   "title": "Flipcash design tokens",
-  "description": "Motion, haptic, type and color tokens both apps check themselves against. iOS names motion and haptics; Android names type and color (see keyedBy). Every value is iOS's, which carries the House Standard's decisions. See the Design tokens section of the README.",
+  "description": "Motion, haptic, type, color, layout, icon and bleed tokens both apps check themselves against. Android names type and color; iOS names the rest (see keyedBy). Every value is iOS's, which carries the House Standard's decisions. See the Design tokens section of the README.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -21,6 +21,10 @@
     "scales",
     "typography",
     "colors",
+    "chat",
+    "metrics",
+    "icons",
+    "bleed",
     "haptics",
     "androidExtras"
   ],
@@ -99,6 +103,32 @@
               "pattern": "^[0-9a-f]{40}$"
             }
           }
+        },
+        "iosHandoff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "branch",
+            "commit",
+            "covers"
+          ],
+          "description": "The iOS redesign stack's top commit, cited by the groups and values `covers` names.",
+          "properties": {
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "covers": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -151,7 +181,11 @@
         "scales",
         "haptics",
         "typography",
-        "colors"
+        "colors",
+        "chat",
+        "metrics",
+        "icons",
+        "bleed"
       ],
       "description": "Which platform's constant names each group's keys. Values are always iOS's.",
       "properties": {
@@ -175,6 +209,18 @@
         },
         "colors": {
           "const": "android"
+        },
+        "chat": {
+          "const": "ios"
+        },
+        "metrics": {
+          "const": "ios"
+        },
+        "icons": {
+          "const": "ios"
+        },
+        "bleed": {
+          "const": "ios"
         }
       }
     },
@@ -596,6 +642,34 @@
           "propertyNames": {
             "pattern": "^(app[A-Z][A-Za-z0-9]*|ChatStyle\\.body)$"
           }
+        },
+        "tabularDigits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision",
+            "styles"
+          ],
+          "properties": {
+            "decision": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "styles": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "androidChrome": {
+          "type": "string"
         }
       }
     },
@@ -610,7 +684,8 @@
       ],
       "properties": {
         "appearance": {
-          "const": "dark"
+          "const": "both",
+          "description": "value is the dark appearance, light the light one; both are compared."
         },
         "description": {
           "type": "string"
@@ -659,6 +734,320 @@
           },
           "propertyNames": {
             "pattern": "^((ChatStyle|Sentiment)\\.)?[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "stayDark": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description",
+            "surfaces"
+          ],
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "surfaces": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "surface",
+                  "ios"
+                ],
+                "properties": {
+                  "surface": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ios": {
+                    "$ref": "#/$defs/source",
+                    "description": "Where iOS pins the surface to dark."
+                  },
+                  "android": {
+                    "type": "string",
+                    "description": "The Android composable or module that wraps it."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "m3Roles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description",
+            "roles"
+          ],
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "roles": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[a-z][A-Za-z0-9]*$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "slot": {
+                    "type": "string",
+                    "description": "A key of colors.slots: an Android slot, by its current key."
+                  },
+                  "role": {
+                    "type": "string",
+                    "description": "A key of colors.noAndroidName: an iOS role Android adds under that name."
+                  },
+                  "composite": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "A translucent color token flattened over an opaque one, at the layer's source opacity."
+                  },
+                  "value": {
+                    "$ref": "#/$defs/colorValue"
+                  },
+                  "light": {
+                    "$ref": "#/$defs/colorValue"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "slot"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "composite"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "required": [
+                      "role"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "composite"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "slot"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "required": [
+                      "value",
+                      "light"
+                    ],
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "slot"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "role"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "chat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "values"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^(ChatStyle|ChatPhotoBubbleLayout)\\.[a-z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "button",
+        "bottomEdge",
+        "listRow",
+        "tray",
+        "swipe",
+        "icon"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "button": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "bottomEdge": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "listRow": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^ListRowMetrics\\.[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "tray": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^TrayMetrics\\.[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "swipe": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^(SwipeMetrics|SwipeControl\\.Layout)\\.[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "icon": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Za-z0-9]*\\.[a-z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "source",
+        "names"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "names": {
+          "type": "object",
+          "description": "iOS's Icon case to its rawValue, exactly as iOS declares it: central/ and the asset's name in FlipcashUI's catalog.",
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^central/[A-Z][A-Za-z0-9]*$"
+          }
+        }
+      }
+    },
+    "bleed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "settings",
+        "publicGroupLook"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^BleedSettings\\.[a-z][A-Za-z0-9]*$"
+          }
+        },
+        "publicGroupLook": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metricToken"
+          },
+          "propertyNames": {
+            "pattern": "^PublicGroupLook\\.[a-z][A-Za-z0-9]*$"
           }
         }
       }
@@ -746,6 +1135,45 @@
       "type": "string",
       "pattern": "^#[0-9A-F]{8}$",
       "description": "#RRGGBBAA, sRGB. Red, green and blue compare exactly; alpha within tolerance.alpha steps of 1/255."
+    },
+    "compared": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason"
+      ],
+      "minProperties": 2,
+      "description": "Narrows what a platform's conformance test compares for this token. A platform left out follows its group's rule. false: the test has no constant to look the token up by, so it skips the token and needs no table entry for it. A list: the appearances it compares, for a color whose other appearance the platform can't match. reason says why, in one line.",
+      "properties": {
+        "ios": {
+          "$ref": "#/$defs/comparedScope"
+        },
+        "android": {
+          "$ref": "#/$defs/comparedScope"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "comparedScope": {
+      "anyOf": [
+        {
+          "const": false
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "value",
+              "light"
+            ]
+          }
+        }
+      ]
     },
     "typeStyleValue": {
       "type": "object",
@@ -2358,6 +2786,10 @@
         "value": {
           "$ref": "#/$defs/colorValue"
         },
+        "light": {
+          "$ref": "#/$defs/colorValue",
+          "description": "iOS's light appearance. Compared, as value is."
+        },
         "differs": {
           "type": "array",
           "minItems": 1,
@@ -2372,7 +2804,8 @@
               "value",
               "size",
               "weight",
-              "lineHeight"
+              "lineHeight",
+              "light"
             ]
           }
         },
@@ -2417,10 +2850,6 @@
                 "useSite": {
                   "$ref": "#/$defs/source",
                   "description": "One place this color is drawn, on the same surface as the other platform's useSite. A pairing needs both."
-                },
-                "light": {
-                  "$ref": "#/$defs/colorValue",
-                  "description": "iOS's light appearance. Recorded, not compared: Android ships dark only."
                 }
               }
             }
@@ -2494,7 +2923,10 @@
         "androidName": {
           "type": "string",
           "pattern": "^[a-z][A-Za-z0-9]*$",
-          "description": "In colors.noAndroidName: the CodeTheme slot Android adds for this iOS color, as decided. Until it exists the token stays missing."
+          "description": "The CodeTheme slot Android adds for this iOS color (in colors.noAndroidName), or renames this slot to (in colors.slots; for a paired slot, the iOS name), as decided. Until the change lands the token keeps its key and status."
+        },
+        "compared": {
+          "$ref": "#/$defs/compared"
         }
       },
       "allOf": [
@@ -2534,12 +2966,20 @@
                     ]
                   }
                 }
+              },
+              {
+                "not": {
+                  "required": [
+                    "light"
+                  ]
+                }
               }
             ]
           },
           "else": {
             "required": [
-              "value"
+              "value",
+              "light"
             ],
             "properties": {
               "ios": {
@@ -2661,7 +3101,12 @@
             ],
             "properties": {
               "status": {
-                "const": "missing"
+                "enum": [
+                  "missing",
+                  "android-only",
+                  "agreed",
+                  "drift"
+                ]
               }
             }
           }
@@ -3126,6 +3571,123 @@
                 "target"
               ]
             }
+          }
+        }
+      ]
+    },
+    "metricValue": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        }
+      ],
+      "description": "A length (points on iOS, dp on Android), a unitless opacity, fraction, scale or count, a flag, or a list of numbers (a range, a point, a set of sizes)."
+    },
+    "metricToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "value",
+        "ios"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/metricValue",
+          "description": "iOS's value; the dark appearance's where light differs."
+        },
+        "light": {
+          "$ref": "#/$defs/metricValue",
+          "description": "The light appearance's value, where it differs."
+        },
+        "decision": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "ios": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symbol",
+            "source"
+          ],
+          "properties": {
+            "symbol": {
+              "type": "string"
+            },
+            "source": {
+              "$ref": "#/$defs/source"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "android": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "Where Android differs by decision: its value, or the rule it follows when no fixed value fits.",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/metricValue"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "compared": {
+          "$ref": "#/$defs/compared"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "android": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "rule"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "android"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision"
+            ]
           }
         }
       ]

@@ -15,7 +15,7 @@ silent, you propose and flag. Aiden decides.
 
 0. `${CLAUDE_PLUGIN_ROOT}/docs/figma-screens.md`: the Screen Kit. Every frame is an instance of `Screen/iOS` or
    `Screen/Android`, filled through its slots, with the component ids, tokens, modes and the recipe. Where it
-   conflicts with older guidance below (dark only, radii 6/12), the Screen Kit wins: it reflects the 2026-10-16
+   conflicts with older guidance below (radii 6/12), the Screen Kit wins: it reflects the 2026-10-16
    direction.
 1. `${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md`: what Flipcash is, the principles, the patterns.
 2. The app's component catalog, when the working directory is an app repo (on iOS,
