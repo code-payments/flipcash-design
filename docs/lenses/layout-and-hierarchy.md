@@ -17,9 +17,9 @@ Colour names are the house tokens (`textSecondary`, `backgroundRow`, …), with 
 9. **Align every label and icon to one leading edge per screen; center only a hero (a balance, an illustration) or a confirmation.** Two alignments on one screen read as two layouts pasted together.
 10. **Reserve a fixed leading slot for row icons, sized to the neighbouring rows' leading element (45 pt in Settings, 44 pt beside avatars), so titles share one left edge whatever the glyph's width.** Glyphs vary by up to 8 pt in width, and titles that drift with them look ragged.
 11. **Let wrapping labels grow vertically, and give a spacer that pushes content apart a minimum length.** Without them a long title truncates to one line or crushes its neighbor to zero width.
-12. **Make depth with fills and hairline rings, not shadows: a card is `backgroundRow` (white 5%), a tappable tile is white 10%, and the ring is `rowSeparator` (white 10%) at 1 pt, stroked inside the edge.** On #19191A a drop shadow is invisible and a bright stroke glows, while a translucent ring composites on any fill.
+12. **Make depth with fills and hairline rings, not shadows: a card is `backgroundRow`, a tappable tile is `fillControl`, and the ring is `rowSeparator` at 1 pt, stroked inside the edge.** A drop shadow vanishes on the dark `backgroundMain`, so it can't carry depth in both appearances, and an opaque stroke tuned for one appearance glows or disappears in the other, while a translucent ring composites on any fill in either.
 13. **Leave shadows off every card, row, tile, and sheet; the one lifted surface is the chat bubble under its context menu, black at 0.135, radius 20, offset y 10.** One lift in the whole app means lift reads as a state, not a style.
-14. **Separate rows with a 1 px hairline in `rowSeparator` (white 10%), never with a 1 pt line or a second fill.** A 1 px rule recedes on a 3x screen; a 1 pt line reads as a border and a second fill as a card.
+14. **Separate rows with a 1 px hairline in `rowSeparator`, never with a 1 pt line or a second fill.** A 1 px rule recedes on a 3x screen; a 1 pt line reads as a border and a second fill as a card.
 15. **Use three radii only, plus a capsule for buttons, pills, chips and toasts (a circle for an icon-only button): 6 for fields, tiles, and small cards, never a button; 12 for boxes, sheets, and the bill card; 12 with 4 on grouped inner corners for chat bubbles.** Each extra radius is one more thing that looks undecided. (Revised 2026-11-19: buttons are capsules.)
 16. **Corners are continuous.** A circular corner is a finding.
 17. **Derive a nested radius as the outer radius minus the padding between the two surfaces, and make the inner surface square when that reaches 0.** A child that copies its parent's radius pinches at the corners; the tokens allow exactly one derivation, a 6 inside a 12 with 6 pt between. A capsule button inside a card is exempt and needn't be concentric with it.
@@ -40,21 +40,21 @@ Colour names are the house tokens (`textSecondary`, `backgroundRow`, …), with 
 
 ## Flipcash specifics
 
-- Theme: one dark mode. `backgroundMain` #19191A, `backgroundSecondary` #252526, `backgroundRow` white 5%, `rowSeparator` white 10%, `textMain` white, `textSecondary` (123, 123, 123), `textTertiary` for placeholder amounts. There is no light theme to design for.
+- Theme: dark and light, following the system (decision 2026-12-03). Dark: `backgroundMain` #121212, `backgroundSecondary` #252526, `backgroundRow` white 5%, `rowSeparator` white 10%, `textMain` white, `textSecondary` (123, 123, 123). Light: `backgroundMain` white, `backgroundSecondary` #F2F2F7, `backgroundRow` (116, 116, 128) at 8%, `rowSeparator` (60, 60, 67) at 29%, `textMain` black, `textSecondary` (96, 96, 101). `textTertiary` for placeholder amounts. The stay-dark surfaces are in `tokens/design-tokens.json` (`colors.stayDark`).
 - Rhythm: the steps in rule 5 are what the shipped screens use most. The stragglers (10, 15, 14, 28, 30) are drift, not steps. No spacing scale exists yet; adding one is a system decision.
 - Chat transcript rhythm is its own: row gaps 5 inside a run, 10 between runs, 15 on a speaker change; bubble body padding 9/12; bubble radius 12 with 4 on grouped inner corners. Judge the transcript against the chat spec (in the iOS repo, `.claude/plans/2026-09-29-figma-component-library.md`, chat pass), not the screen rhythm.
 - Radii: buttons are capsules (icon-only buttons circles) and never take the 6 radius. Chat bubbles are 12 with 4 on grouped corners. The continuous corner is the house's corner, even where older styles still draw circular ones.
 - Heights: button 54, thin button 44, gap between buttons 12, button inset 20, button line width 1; 32 under a screen-ending text link.
-- Button ladder, all capsules: `filled` (white fill, black text) is the one primary; `subtle` (white 10%, `actionSecondary` text) is the one secondary; `textLink` (no fill, text at 60%, 44 pt) for a help or escape link, or the secondary under a primary on a full screen; `filled05` (the row tint, for an action that reads as a row); `icon` (white 10% with an 18 pt asset); `card` for tiles; `filledCompact` and `subtleCompact` at 44. Pressed is the house press, 0.95 over a 0.2 s spring.
+- Button ladder, all capsules: `filled` (`action` fill, `textAction` text) is the one primary; `subtle` (`actionSecondary` fill, `textMain` text) is the one secondary; `textLink` (no fill, text at 60%, 44 pt) for a help or escape link, or the secondary under a primary on a full screen; `filled05` (the row tint, for an action that reads as a row); `icon` (`actionSecondary` with an 18 pt asset); `card` for tiles; `filledCompact` and `subtleCompact` at 44. Pressed is the house press, 0.95 over a 0.2 s spring.
 - Screen skeleton: the `backgroundMain` fill, a vertical scroll with no indicator, one column with no default spacing, 20 at the sides.
 - Rows: 12 between a row's elements over a bottom `rowSeparator`; settings rows take 25 top and bottom, a 45 pt icon slot, and the extra-small display style for titles.
-- Cards: `backgroundRow` fill, radius 6 continuous, 16 inside; the bill card is radius 12 with a white 10% ring; a bordered container (radius 12, `textSecondary` 30% stroke over `backgroundRow`) groups inputs.
+- Cards: `backgroundRow` fill, radius 6 continuous, 16 inside; the bill card is radius 12 with a white 10% ring (the bill stays dark in both appearances); a bordered container (radius 12, `textSecondary` 30% stroke over `backgroundRow`) groups inputs.
 - Glass: on iOS 18 a glass surface falls back to ultra-thin material, and the circle button falls back to a white 7% fill with a 10% ring.
 - Sheets: a partial sheet sizes itself to content on `backgroundSecondary`; a clear sheet falls back to thin material on iOS 18.
 - Hairlines: the regular separator is 1 px; the medium one is 1 pt.
 - Empty, loading and toasts: use the app's catalogued empty-state, skeleton-row and toast components, never a hand-built overlay.
 - Money: the home balance is set at 55 pt with a numeric text transition, and an amount can pair with its currency flag.
-- Reuse before build: a component in the app's component catalog before a hand-rolled stack (iOS: `.claude/docs/design/components.md`; Android has no catalog yet).
+- Reuse before build: a component in the app's component catalog before a hand-rolled stack (`.claude/docs/design/components.md` in each app repo; Android's arrives with its design-docs PR, 01 in the Android redesign plan).
 
 ## Flag on sight
 
@@ -86,7 +86,7 @@ The code forms of these live in the app's implementation notes.
 | Before | After | Why |
 |---|---|---|
 | "Add Money" `filled` directly above "Withdraw" `filled` | "Add Money" `filled` above "Withdraw" `subtle` | Rule 1: one next step; the second action still reads as a button without competing for the slot. |
-| A white 5% card, radius 12, with a black 30% drop shadow (radius 8, y 4) | A `backgroundRow` card, radius 12 continuous, with a 1 pt `rowSeparator` ring inside the edge | Rules 12, 13, 16: the shadow is invisible on #19191A, the ring is the depth cue the house uses, and the token plus continuous corner match every other card. |
+| A card in a literal fill, radius 12, with a black 30% drop shadow (radius 8, y 4) | A `backgroundRow` card, radius 12 continuous, with a 1 pt `rowSeparator` ring inside the edge | Rules 12, 13, 16: the shadow vanishes on the dark `backgroundMain`, the ring is the depth cue the house uses in both appearances, and the token plus continuous corner match every other card. |
 | An empty activity list that renders blank space | "No activity yet" in the large text style, "Money you send or receive lands here." in `textSecondary`, and an "Add Money" `filled` button | Rule 24: the empty state teaches, offers the action that fills it, and holds the height so the first row does not jump the layout. |
 
 The code for each row is in the iOS implementation notes.
