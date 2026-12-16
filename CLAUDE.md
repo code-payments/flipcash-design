@@ -32,7 +32,10 @@ Figma MCP server, set up as the README describes.
   1. `${CLAUDE_PLUGIN_ROOT}`, if set. Claude Code fills it in for a plugin install.
   2. Two directories up (`../..`) from the `SKILL.md`, symlinks resolved, if
      `docs/design-standard.md` is there: a repo checkout or a symlinked install.
-  3. `code-payments/flipcash-design` on `main`, read-only, via `gh api` or a fetched local clone: a
+  3. The `SKILL.md`'s own directory, if `docs/design-standard.md` is there: a zip upload built by
+     `scripts/build-skill-zips.sh`. A zip carries `docs/`, `tokens/` and `agents/` and no `skills/`,
+     so a path a skill needs from anywhere else in the repo won't resolve there.
+  4. `code-payments/flipcash-design` on `main`, read-only, via `gh api` or a fetched local clone: a
      skill installed on its own, such as in `~/.agents/skills/<name>/`.
 - The agents in `agents/` are registered only by the Claude Code plugin. A skill that calls one also
   names its file, so another harness reads the file and runs the role itself or in its own subagent.

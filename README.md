@@ -9,7 +9,8 @@ Aiden owns the standard. Taste calls are his.
 
 ## Install
 
-Both paths need read access to this repo on GitHub.
+The first two paths need read access to this repo on GitHub. A ChatGPT upload needs someone with
+that access to build the zips.
 
 ### Any agent (Codex, Cursor, Gemini, OpenCode, Claude Code)
 
@@ -44,6 +45,24 @@ For Figma work, Figma's plugin brings the MCP server and its skills (`figma:figm
 ```
 
 Then run `/mcp` and authenticate the `figma` server.
+
+### ChatGPT
+
+If your ChatGPT workspace allows uploading custom skills, someone with a checkout builds the zips:
+
+```
+scripts/build-skill-zips.sh
+```
+
+That writes `handoff.zip`, `critique.zip` and `design-spec.zip` to `dist/`. Upload the ones you want
+and connect Figma in ChatGPT. `design-spec` hands off to the other two, so upload all three with it.
+
+- A zip is a copy of the docs, tokens and skill at the commit it was built from. Rebuild and
+  re-upload to pick up changes.
+- `critique` can review a Figma frame here. PRs, branches and the working tree need an agent with a
+  checkout, and so does `walkthrough`, which has no zip.
+- `design-spec` draws frames with the Figma MCP tool `use_figma`. We haven't tested whether
+  ChatGPT's Figma connection can do that.
 
 ### Designers: the Figma library
 
