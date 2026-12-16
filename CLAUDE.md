@@ -14,9 +14,10 @@ Read these before building anything:
 4. `docs/design-decisions.md` for anything that looks settled.
 
 The skills in `skills/` run only once the plugin is installed (see `README.md`):
-`/flipcash-design:design-spec` turns an idea into a Figma spec, and `/flipcash-design:critique`
-reviews a frame against the standard. Figma work needs the Figma plugin and its MCP server, set up as
-the README describes.
+`/flipcash-design:design-spec` turns an idea into a Figma spec, `/flipcash-design:critique`
+reviews a frame against the standard, and `/flipcash-design:handoff` turns finished frames into the
+packet design and product review before engineering starts. Figma work needs the Figma plugin and its
+MCP server, set up as the README describes.
 
 ## Changing the standard
 
