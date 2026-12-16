@@ -6,10 +6,14 @@ argument-hint: "<figma node or url, or design-spec note> [<previous packet to up
 
 # Handoff
 
-You are writing the packet engineering builds from: one markdown file that answers the questions a
-dev would otherwise stop and ask mid-build, and lists the ones nobody has answered yet. Design and
-product review it and fill in the answers before engineering starts. It says what to build and what
-is undecided. It has no file paths to edit, no task breakdown and no estimates; those are
+The point of this skill is to close gaps and drive open questions down before handoff, so
+engineering isn't hunting for expectations or pinging people mid-build. Anything the frames, shipped
+code, protos, server, `design-standard.md` or `design-decisions.md` answer is settled in the packet;
+a lookup never becomes a question.
+
+You are writing the packet engineering builds from: one markdown file that says what to build and
+lists what is still undecided. Design and product review it and fill in the answers before
+engineering starts. It has no file paths to edit, no task breakdown and no estimates; those are
 engineering's. The orchestrator briefs in §6 add slice boundaries and acceptance criteria, and still
 no file paths or estimates.
 
@@ -309,6 +313,11 @@ gap, it goes into the packet as the next question id, not into the brief as a ch
 
 Give the packet's path (and any briefs' paths) and, in chat: what can start now (the ready slices,
 §4), the deferred slices with the question ids they wait on, the blockers with Brandon's called out, and the open questions grouped by owner.
+
+If the person running the skill can answer some of the open questions (a designer or PM prepping the
+handoff), offer to resolve their rows now, in this session, before the packet or §6 briefs go to
+engineering. Write each answer into its `Answer` column and update the ready slices and the Status
+line. What stays open should be only what needs another owner, such as Aiden or Brandon.
 
 ## Hard rules
 
