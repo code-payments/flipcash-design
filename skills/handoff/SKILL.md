@@ -184,7 +184,7 @@ these headings, so two packets can be compared:
 - Revision: <Figma version id, `lastModified` timestamp, or `sha256:<hex>` and its method; `unverifiable` if none>, read <YYYY-MM-DD>
 - Mode: <Design-only | Full context: iOS `<sha>`, Android `<sha>`, protocol `<repo@sha, …>`, upstream `<repo@sha, …>`, server `<repo@sha, …, or not readable>`>
 - Inputs: <design-spec note, brief, previous packet>
-- Status: <n> open questions, <n> blockers, i.e. questions that block a slice (<n> Brandon). Can start now: <slices no open row blocks>
+- Status: <n> open questions, <n> blockers, i.e. questions that block a slice (<n> Brandon). Can start now: <ready slices>
 
 ## 1. Keep / Add / Change / Remove / Undecided
 | Element | Ships today (iOS / Android) | Figma | Disposition | Detail or Q |
@@ -229,6 +229,11 @@ these headings, so two packets can be compared:
 A **blocker**, in the Status count and the report, is any open question whose `Blocks` cell isn't
 `nothing`, whoever owns it. Count the Brandon ones separately.
 
+A slice is **ready** only when no open question blocks it and it rests on no row still marked
+`Confirm against shipped` or `Confirm with eng`. Otherwise it is deferred. Every unconfirmed item
+that defers a slice gets a question id: cite it in the row's `Q` cell and name the slice in the
+question's `Blocks`. The Status line, the briefs in §6 and the report in §7 all use this rule.
+
 `Revision` has to tell two reads on the same day apart. Use the Figma version id or `lastModified`
 if a tool returns one. Otherwise hash the metadata, not screenshots or exports, whose bytes vary
 between reads: take the XML from `get_metadata` for each node in the header, in the header's order,
@@ -265,8 +270,11 @@ When the input is a previous packet and a newer revision of the frames:
 
 ## 6. Generate briefs
 
-On request, once a packet's questions are answered, or earlier for the slices no open question
-blocks. Run §5 first if the frames or repos have moved since the packet was written.
+On request, once a packet's questions are answered, or earlier for the slices that are ready (§4).
+Before writing any brief, run the §5 freshness check, even if nothing appears to have moved: §5
+steps 1 and 2, including the copy and screenshot re-read on a hash match and the full row re-check
+when either side has no revision. If it finds a change or the comparison is incomplete, finish the
+§5 update first and write the briefs from the updated packet.
 
 Write one markdown file per brief, beside the packet:
 
@@ -281,19 +289,18 @@ and carries what applies to its side:
 3. Legacy, migration and older-client rules
 4. Edge cases and states, with the behavior for each
 5. Exact copy
-6. Slices: unblocked, and deferred with the question id each waits on. When client work waits on
+6. Slices: ready, and deferred with the question id each waits on. When client work waits on
    the server brief, say on what
-7. Acceptance criteria per unblocked slice, each checkable by running the app, a test or a call
+7. Acceptance criteria per ready slice, each checkable by running the app, a test or a call
 
 Only answered rows and the defaults of rows that block nothing go in as decisions, and a default is
-labelled as one. A slice named in an open row's `Blocks` is deferred, whoever owns the row, and so
-is a slice that rests on a row still marked `Confirm against shipped` or `Confirm with eng`. If writing a brief turns up a new gap, it goes
-into the packet as the next question id, not into the brief as a choice.
+labelled as one. Slices are ready or deferred by the rule in §4. If writing a brief turns up a new
+gap, it goes into the packet as the next question id, not into the brief as a choice.
 
 ## 7. Report
 
-Give the packet's path (and any briefs' paths) and, in chat: what can start now, the blockers with
-Brandon's called out, and the open questions grouped by owner.
+Give the packet's path (and any briefs' paths) and, in chat: what can start now (the ready slices,
+§4), the deferred slices with the question ids they wait on, the blockers with Brandon's called out, and the open questions grouped by owner.
 
 ## Hard rules
 

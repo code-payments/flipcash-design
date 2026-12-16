@@ -40,7 +40,7 @@ Then run `/mcp` and authenticate the `figma` server. Your Figma account needs ac
 | `docs/lenses/` | Layout and hierarchy, motion, states and copy: numbered rules a review cites |
 | `skills/design-spec` | `/flipcash-design:design-spec`: a product idea to a Figma spec in the house's materials |
 | `skills/critique` | `/flipcash-design:critique`: review a PR, branch, screen or Figma frame against the standard |
-| `skills/handoff` | `/flipcash-design:handoff`: a Figma design to an Engineering Handoff Packet for review before engineering starts: what stays or goes, legacy and edge cases, states, copy, server and proto feasibility and open questions. Once they're answered, writes client and server orchestrator briefs |
+| `skills/handoff` | `/flipcash-design:handoff`: a Figma design to an Engineering Handoff Packet for review before engineering starts: what stays or goes, legacy and edge cases, states, copy, server and proto feasibility and open questions. Writes a client orchestrator brief once they're answered, or earlier for unblocked slices, and a server/protocol brief only when a server or contract change is needed |
 | `skills/walkthrough` | `/flipcash-design:walkthrough`: a punch list of what drifted since the last walkthrough |
 | `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change |
 | `tokens/` | The motion, type, color and haptic values both apps test themselves against, and the schema that checks the file |
