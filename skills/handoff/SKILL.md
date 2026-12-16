@@ -17,10 +17,13 @@ engineering's.
 - **The frames.** Every node for the flow, including state frames, sheets, menus and notes frames.
   From a URL, take the file key and the `node-id`, with its `-` turned into `:`. Load
   `figma:figma-design-to-code` (the prerequisite), then `get_metadata` on the page or section to find
-  the sibling frames, and `get_screenshot` and `get_design_context` on each node. If the Figma MCP
-  server isn't connected, say so and stop unless the user supplies screenshots and node ids. A
-  `design-spec` note with no node passed gives its node ids. A brief with no frames at all still gets
-  a packet, with sections 3, 4 and 6 saying "no frames yet".
+  the sibling frames, and `get_screenshot` and `get_design_context` on each node. When no node is
+  passed, a `design-spec` note's node ids are the nodes to read. Frames are expected when a Figma
+  node or URL was supplied or the note cites node ids; if they are and the Figma MCP server isn't
+  connected, say so and stop unless the user supplies screenshots and node ids. Otherwise (a brief
+  alone, or a `design-spec` note with no node ids) run brief-only: still write the packet, with
+  sections 3, 4 and 6 saying "no frames yet". A note with no node ids also gets an open question for
+  the missing frame ids.
 - **The `design-spec` note**, if there is one: the Step 5 note in the frame description or the reply.
   It is a claim about the frames. Check it against them.
 - **The brief**, if there is one: who asked for what, and why.
@@ -39,10 +42,13 @@ Never fill one in from memory or from what the frames imply.
 **Full context:** an app repo is readable, on its own or in a workspace that holds both apps. Record
 the commit read for each repo.
 
-- With `.claude/docs/design/implementation.md` in the repo (iOS), run
-  `flipcash-design:design-surveyor` on the affected screens, with the repo's path in its brief when
-  that repo isn't the working directory, and read the repo's `.claude/docs/design/components.md`.
-- Without it (Android today), the surveyor stops. Read the screens, their menus and their string
+- With `.claude/docs/design/implementation.md` in the repo (iOS), read the repo's
+  `.claude/docs/design/components.md`. If that repo is the working directory, run
+  `flipcash-design:design-surveyor` on the affected screens. The surveyor needs the app repo as its
+  working directory, so from anywhere else (a multi-repo orchestrator workspace, for example) don't
+  run it: inspect the app repo's files directly and read-only, using the "Surveyor" section of its
+  `implementation.md` for folders and grep commands, and mark those rows `direct read, no surveyor`.
+- Without it (Android today), the surveyor can't run. Read the screens, their menus and their string
   resources directly, and mark those rows `direct read, no catalog` so a reviewer knows the coverage
   is weaker.
 - For what data exists, read the protocol definitions and the client code that calls them. The apps
@@ -77,13 +83,18 @@ Work through all eight. A section that doesn't apply says why in one line; it is
 4. **Copy.** Every string verbatim from the frame or the app: titles, buttons, subtitles,
    placeholders, toasts, alerts, errors, destructive confirmations. A state that needs words and has
    none is `Needed`; don't write the line for it. When both apps were read and their strings differ
-   for the same place, show both and raise a question for product to pick one.
+   for the same place, show both and raise a question: owned by Aiden when the difference is tone,
+   voice or two defensible wordings (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §7), and by
+   Product when the strings differ in what they promise about the product, its behavior or a policy.
 5. **Feasibility and data.** For each number, list, name, image and action in the frames, say what
    supplies it: the contract, the client, or nothing found. A roster or total the API doesn't
    return, an endpoint that isn't built and an OS or hardware limit are each a `Blocker` or a
    `Server dependency`. So is anything that touches a load-bearing wall
-   (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §6). In design-only mode this is
-   `Confirm with eng` with the specific thing to confirm.
+   (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §6). Every load-bearing wall and every server or
+   protocol dependency also gets a blocker question owned by Brandon, with `Blocks` set to the
+   affected slice. In design-only mode an unknown is `Confirm with eng` with the specific thing to
+   confirm; when the wall or dependency is evident without the code, raise the Brandon question
+   anyway.
 6. **Design self-conflicts and taste calls.** Look for what will make a dev pick one of two answers:
    - a note that disagrees with its frame on a width, fill, opacity or behavior
    - a value that disagrees with its token in `design-tokens.json` (give the key and its `status`).
@@ -102,12 +113,13 @@ Work through all eight. A section that doesn't apply says why in one line; it is
    a review of the frames against the lenses, point to `/flipcash-design:critique` or link its
    existing findings; don't re-run or re-write them here.
 7. **Open questions.** Everything unresolved from 1–6 goes in one table and is raised at once. Don't
-   stop to ask them one at a time while writing. Each row has an owner (Design, Product, Aiden or
-   Eng), a proposed default, what that default costs if it's wrong or later reversed, and `Blocks`:
-   the slice or surface that can't be built until it is answered, or `nothing`. Scope `Blocks` as
-   narrowly as is true, so one open question doesn't hold work that doesn't depend on it. On a row
-   owned by Aiden, the default is only what eng builds while waiting (usually the shipped behavior),
-   or `none, waits on Aiden`.
+   stop to ask them one at a time while writing. Each row has an owner (Design, Product, Aiden,
+   Brandon or Eng), a proposed default, what that default costs if it's wrong or later reversed, and
+   `Blocks`: the slice or surface that can't be built until it is answered, or `nothing`. Scope
+   `Blocks` as narrowly as is true, so one open question doesn't hold work that doesn't depend on
+   it. On a row owned by Aiden, the default is only what eng builds while waiting (usually the
+   shipped behavior), or `none, waits on Aiden`. On a blocker row owned by Brandon, it is
+   `none, waits on Brandon`.
 8. **Rollout, platform and analytics.** The feature flag and audience (everyone, or gated and on
    what), the reference platform (iOS unless the brief says otherwise), and any new analytics event
    or metric with the question it answers. An unknown here is a row in 7.
@@ -121,7 +133,7 @@ these headings, so two packets can be compared:
 # <Feature> — Engineering Handoff Packet
 
 - Figma: file `<file key>`, nodes <id, id, …>
-- Revision: <file version if the tool returned one>, read <YYYY-MM-DD>
+- Revision: <Figma version id, `lastModified` timestamp, or snapshot id and how it was made; `unverifiable` if none>, read <YYYY-MM-DD>
 - Mode: <Design-only | Full context: iOS `<sha>`, Android `<sha>`>
 - Inputs: <design-spec note, brief, previous packet>
 - Status: <n> open questions, <n> blockers. Can start now: <slices no open row blocks>
@@ -163,6 +175,12 @@ these headings, so two packets can be compared:
 - Analytics:
 ```
 
+`Revision` has to tell two reads on the same day apart. Use the Figma version id or `lastModified`
+timestamp if a tool returns one; otherwise record a snapshot id someone else can reproduce, such as
+a SHA-256 of the inspected nodes' metadata or exports, with the nodes and method. With none of
+these, write `unverifiable`; the read date is not a revision. A brief-only packet writes
+`no frames` on the Figma and Revision lines.
+
 Question ids are `Q1`, `Q2`, and so on, and the `Q` cells in sections 1–6 point at them. `Evidence`
 is what the question rests on: the node id and what it shows, or the shipped screen and what it
 does. `Answer` starts empty for the reviewer to fill in.
@@ -175,8 +193,11 @@ header is enough to find them.
 When the input is a previous packet and a newer revision of the frames:
 
 1. Re-read every node in the header, and look for frames added beside them.
-2. Diff against what the packet says it saw. In full context, diff the app repos from the recorded
-   commits too.
+2. Diff against what the packet says it saw. The frames count as unchanged only when the recorded
+   version id, `lastModified` or snapshot id matches the current one; a matching read date proves
+   nothing. If either side has none, mark the comparison incomplete in `## Changes since`, and
+   re-check every row against the current frames. In full context, diff the app repos from the
+   recorded commits too.
 3. For each answered question, check its `Evidence`. If it still holds, keep the row and its answer
    untouched. If it doesn't, update the `Evidence` cell to what is true now and set `Answer` to
    `Reopened (was: <old answer>)`.
