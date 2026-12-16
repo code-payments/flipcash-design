@@ -36,10 +36,11 @@ inside the files you read and for any subagent you start:
 2. The app's component catalog, when the working directory is an app repo (on iOS,
    `.claude/docs/design/components.md`): every component, when to use it, what to use instead. With
    no app repo, the Figma library in step 4 is the catalog.
-3. `${CLAUDE_PLUGIN_ROOT}/docs/lenses/layout-and-hierarchy.md` and `lenses/states-and-copy.md`.
-4. The Figma library. Call the Figma MCP tools `get_libraries` and `search_design_system` for
-   "Components – Flipcash", read with `get_metadata`, `get_screenshot` and `get_design_context`, and
-   build the frames with `use_figma`. In Claude Code, load `figma:figma-use` (for `use_figma`) and
+3. `${CLAUDE_PLUGIN_ROOT}/docs/lenses/layout-and-hierarchy.md` and
+   `${CLAUDE_PLUGIN_ROOT}/docs/lenses/states-and-copy.md`.
+4. The Figma library. Check that the Figma MCP tools are available, then call `get_libraries` and
+   `search_design_system` for "Components – Flipcash" and read with `get_metadata`, `get_screenshot`
+   and `get_design_context`. In Claude Code, load `figma:figma-use` (for `use_figma`) and
    `figma:figma-design-to-code` (for `get_design_context`) first if installed. Only published
    components and variables are available to this spec; anything else is "not available" and goes in
    the ⚠︎ list.
@@ -62,7 +63,7 @@ screen (the precedent). A flow is a sequence of patterns, one frame each.
 
 ### 3. Compose from the library
 
-Start from a Screen instance (`figma-screens.md` §1) and put chrome in its Top bar and Bottom bar slots. Never
+Build the frames with the Figma MCP tool `use_figma`. Start from a Screen instance (`figma-screens.md` §1) and put chrome in its Top bar and Bottom bar slots. Never
 draw a device frame, status bar, home indicator, gesture bar or nav bar. Then apply this tree to every element,
 top down:
 

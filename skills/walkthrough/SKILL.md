@@ -45,8 +45,8 @@ app repo or no notes, say so and stop.
 
 ## 2. Survey
 
-One `flipcash-design:design-surveyor` per screen folder touched, in parallel, each with the commit
-list for that folder. If that agent isn't registered, read
+One `flipcash-design:design-surveyor` per screen folder touched, in parallel (in sequence if your
+harness can't), each with the commit list for that folder. If that agent isn't registered, read
 `${CLAUDE_PLUGIN_ROOT}/agents/design-surveyor.md` and execute the role once per folder, directly or
 via your harness's subagent tool. Each returns the files, values, components, states and motion for what
 changed, grouped by screen. With `--area`, survey only that folder.
@@ -61,8 +61,8 @@ Build and run the app as the notes describe, so the critic judges screens, not h
 
 ## 4. Judge
 
-One `flipcash-design:design-critic` per screen folder, in parallel, with: the surveyor's document,
-the screenshots, all three lenses, and the commit subjects as the claims. If that agent isn't
+One `flipcash-design:design-critic` per screen folder, in parallel (in sequence if your harness
+can't), with: the surveyor's document, the screenshots, all three lenses, and the commit subjects as the claims. If that agent isn't
 registered, read `${CLAUDE_PLUGIN_ROOT}/agents/design-critic.md` and execute the role once per
 folder, directly or via your harness's subagent tool. Ask it to judge each
 screen as it now stands, not only the diff: an addition that is fine alone and wrong beside its
