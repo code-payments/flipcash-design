@@ -6,9 +6,27 @@ argument-hint: "[<PR#> | <branch> | <ScreenName> | <figma-url> | this]"
 
 # Critique
 
-The deliverable is one review from this plugin's `design-critic` agent
-(`flipcash-design:design-critic`), printed in chat, plus an offer to post it where it belongs. This
-skill never edits code and never posts without an explicit yes.
+## Where the house files are
+
+Paths written `${CLAUDE_PLUGIN_ROOT}/...` are files in the `flipcash-design` repo (`docs/`, `tokens/`,
+`agents/`, `skills/`). Resolve that root once, in this order, and use the same root for the paths
+inside the files you read and for any subagent you start:
+
+1. `${CLAUDE_PLUGIN_ROOT}`, if set. Claude Code fills it in for a plugin install. If it is empty or
+   still reads as a variable name, go on.
+2. Two directories up (`../..`) from this `SKILL.md`, symlinks resolved, if `docs/design-standard.md`
+   is there. This is a repo checkout or a symlinked install.
+3. `code-payments/flipcash-design` on `main`, read-only, when the skill is installed on its own (such
+   as in `~/.agents/skills/<name>/`):
+   `gh api 'repos/code-payments/flipcash-design/contents/<path>?ref=main' -H 'Accept: application/vnd.github.raw'`,
+   or `git show origin/main:<path>` in a fetched local clone.
+
+## Deliverable
+
+The deliverable is one review from the `design-critic` agent (`flipcash-design:design-critic` in
+Claude Code; if it isn't registered, read `${CLAUDE_PLUGIN_ROOT}/agents/design-critic.md` and execute
+that role directly or via your harness's subagent tool), printed in chat, plus an offer to post it
+where it belongs. This skill never edits code and never posts without an explicit yes.
 
 ## 1. Resolve the target
 
@@ -21,8 +39,8 @@ frame can be critiqued here; for a PR, ask which app repo it is in and use `-R <
 |---|---|
 | `<PR#>` | `gh pr view <n> -R <repo> --json title,body,baseRefName,headRefName,files` and `gh pr diff <n> -R <repo>`. No checkout needed; the critic reads changed files from the diff plus the current tree for context. |
 | `<branch>` | `git diff $(git merge-base <branch> <main>)...<branch>` and the changed-file list. |
-| `<ScreenName>` | Run `flipcash-design:design-surveyor` first; the critic gets the surveyor's document and the file list. Needs an app repo. |
-| `<figma-url>` | Load `figma:figma-design-to-code` (the prerequisite), then `get_screenshot` and `get_design_context` for the node. The critic judges the frame against the standard and the app's component catalog (with no app repo, the Figma library in `${CLAUDE_PLUGIN_ROOT}/docs/figma-screens.md`): library components used versus invented. |
+| `<ScreenName>` | Run `flipcash-design:design-surveyor` first (if that agent isn't registered, read `${CLAUDE_PLUGIN_ROOT}/agents/design-surveyor.md` and execute that role directly or via your harness's subagent tool); the critic gets the surveyor's document and the file list. Needs an app repo. |
+| `<figma-url>` | Call the Figma MCP tools `get_screenshot` and `get_design_context` for the node (in Claude Code, load `figma:figma-design-to-code` first if installed). The critic judges the frame against the standard and the app's component catalog (with no app repo, the Figma library in `${CLAUDE_PLUGIN_ROOT}/docs/figma-screens.md`): library components used versus invented. |
 | `this` or nothing | The working tree: `git diff`, `git diff --cached`, and untracked source files, against the branch's base. |
 
 Attach any screenshots or recordings the user gave (paths), and one line stating what the change
@@ -42,8 +60,10 @@ code forms and folders that trigger each one.
 
 ## 3. Run the critic
 
-One `flipcash-design:design-critic` agent with the bundle, the lens list, and the claim. For a PR
-that touches more than eight screens, split by screen folder, run the agents in parallel, then merge
+One `flipcash-design:design-critic` agent with the bundle, the lens list, and the claim. If that
+agent isn't registered, read `${CLAUDE_PLUGIN_ROOT}/agents/design-critic.md` and execute the role
+directly or via your harness's subagent tool. For a PR that touches more than eight screens, split
+by screen folder, run the critics in parallel (in sequence if your harness can't), then merge
 their sections, keeping every finding's `path:line` and de-duplicating Checked sound.
 
 ## 4. Report
@@ -58,7 +78,7 @@ available:
 - **Your own branch before "ship it":** fold Blocking and Should fix into the work; list Taste calls
   for Aiden in the PR body as "decided by Aiden: …" once he has.
 - **Standard gaps:** offer to add them to `docs/design-decisions.md` as open items through a PR on
-  `code-payments/flipcash-design`. The installed plugin is a cached copy; an edit there is lost on
+  `code-payments/flipcash-design`. An installed plugin or skill is a copy; an edit there is lost on
   the next update.
 
 ## Hard rules

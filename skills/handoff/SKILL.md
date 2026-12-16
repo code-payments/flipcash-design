@@ -18,14 +18,30 @@ what exists or is missing today. It has no architecture, file paths to edit, tas
 estimates; those belong to the client and server teams. The orchestrator briefs in §6 add slice
 boundaries and acceptance criteria, and still no architecture, file paths or estimates.
 
+## Where the house files are
+
+Paths written `${CLAUDE_PLUGIN_ROOT}/...` are files in the `flipcash-design` repo (`docs/`, `tokens/`,
+`agents/`, `skills/`). Resolve that root once, in this order, and use the same root for the paths
+inside the files you read and for any subagent you start:
+
+1. `${CLAUDE_PLUGIN_ROOT}`, if set. Claude Code fills it in for a plugin install. If it is empty or
+   still reads as a variable name, go on.
+2. Two directories up (`../..`) from this `SKILL.md`, symlinks resolved, if `docs/design-standard.md`
+   is there. This is a repo checkout or a symlinked install.
+3. `code-payments/flipcash-design` on `main`, read-only, when the skill is installed on its own (such
+   as in `~/.agents/skills/<name>/`):
+   `gh api 'repos/code-payments/flipcash-design/contents/<path>?ref=main' -H 'Accept: application/vnd.github.raw'`,
+   or `git show origin/main:<path>` in a fetched local clone.
+
 ## 1. Gather the inputs
 
 - **The frames.** Every node for the flow, including state frames, sheets, menus and notes frames.
-  From a URL, take the file key and the `node-id`, with its `-` turned into `:`. Load
-  `figma:figma-design-to-code` (the prerequisite), then `get_metadata` on the page or section to find
-  the sibling frames, and `get_screenshot` and `get_design_context` on each node. When no node is
-  passed, a `design-spec` note's node ids are the nodes to read. Frames are expected when a Figma
-  node or URL was supplied or the note cites node ids; if they are and the Figma MCP server isn't
+  From a URL, take the file key and the `node-id`, with its `-` turned into `:`. Call the Figma MCP
+  tools directly: `get_metadata` on the page or section to find the sibling frames, then
+  `get_screenshot` and `get_design_context` on each node. In Claude Code, load
+  `figma:figma-design-to-code` (and `figma:figma-use` before any `use_figma` call) first if
+  installed. When no node is passed, a `design-spec` note's node ids are the nodes to read. Frames
+  are expected when a Figma node or URL was supplied or the note cites node ids; if they are and the Figma MCP server isn't
   connected, say so and stop unless the user supplies screenshots and node ids. Otherwise (a brief
   alone, or a `design-spec` note with no node ids) run brief-only: still write the packet, with
   sections 3, 4 and 6 saying "no frames yet". A note with no node ids also gets an open question for
@@ -35,7 +51,7 @@ boundaries and acceptance criteria, and still no architecture, file paths or est
     are out of scope; if an in-scope note points into one, raise it as a question.
   - Check each frame's sibling overlays now. They change what the frame says.
   - `get_metadata` can truncate or omit copy inside component instances. Read it from a screenshot,
-    or with a read-only `use_figma` call (load `figma:figma-use` first).
+    or with a read-only `use_figma` call.
   - When `get_metadata` or an export hits a tool limit, read the page one section at a time, with
     screenshots 2600px or less on the long side.
 - **Notes and comments.** Read overview, label and note frames, and the Figma comments on the nodes
@@ -50,9 +66,8 @@ boundaries and acceptance criteria, and still no architecture, file paths or est
 - **The house.** `${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md`,
   `${CLAUDE_PLUGIN_ROOT}/docs/design-decisions.md`, `${CLAUDE_PLUGIN_ROOT}/docs/figma-screens.md`, and
   the lenses in `${CLAUDE_PLUGIN_ROOT}/docs/lenses/`. Look up values in
-  `${CLAUDE_PLUGIN_ROOT}/tokens/design-tokens.json` by key; don't read the whole file. If
-  `${CLAUDE_PLUGIN_ROOT}` isn't set (running from a branch or ref that isn't installed), resolve
-  these paths from the plugin repo's root.
+  `${CLAUDE_PLUGIN_ROOT}/tokens/design-tokens.json` by key; don't read the whole file (when it comes
+  from `gh api`, pipe it to `jq`).
 - **A previous packet**, if one was passed. Go to §5, or to §6 if the ask is briefs.
 
 ## 2. Pick the mode, and name it in the packet header
@@ -69,7 +84,9 @@ default from `origin/HEAD` rather than assuming `main`, and record the commit SH
 
 - With `.claude/docs/design/implementation.md` in the repo (iOS), read the repo's
   `.claude/docs/design/components.md`. If that repo is the working directory and its checkout is at
-  the recorded SHA, run `flipcash-design:design-surveyor` on the affected screens. Otherwise (a
+  the recorded SHA, run `flipcash-design:design-surveyor` on the affected screens (if that agent
+  isn't registered, read `${CLAUDE_PLUGIN_ROOT}/agents/design-surveyor.md` and execute that role
+  directly or via your harness's subagent tool). Otherwise (a
   multi-repo orchestrator workspace, or a checkout on another commit) don't run it: read the app
   repo at the ref, using the "Surveyor" section of its `implementation.md` for folders and grep
   commands, and mark those rows `direct read, no surveyor`.
@@ -166,8 +183,9 @@ Work through all eight. A section that doesn't apply says why in one line; it is
    A citation gives the row's date and quotes its text exactly; a paraphrase can change the call.
    Calls reserved for Aiden (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §7) are listed with the
    options and the rule that applies, without a recommendation on feel. This is not a critique. For
-   a review of the frames against the lenses, point to `/flipcash-design:critique` or link its
-   existing findings; don't re-run or re-write them here.
+   a review of the frames against the lenses, point to the `critique` skill
+   (`/flipcash-design:critique` in Claude Code) or link its existing findings; don't re-run or
+   re-write them here.
 7. **Open questions.** Everything unresolved from 1–6 goes in one table and is raised at once. Don't
    stop to ask them one at a time while writing. Each row has an owner (Design, Product, Aiden,
    Brandon or Eng), a proposed default, what that default costs if it's wrong or later reversed, and
