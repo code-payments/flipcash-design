@@ -317,7 +317,9 @@ Give the packet's path (and any briefs' paths) and, in chat: what can start now 
 If the person running the skill can answer some of the open questions (a designer or PM prepping the
 handoff), offer to resolve their rows now, in this session, before the packet or §6 briefs go to
 engineering. Write each answer into its `Answer` column and update the ready slices and the Status
-line. What stays open should be only what needs another owner, such as Aiden or Brandon.
+line. If §6 briefs were already generated, refresh the ones the answers affect before handoff, so
+their settled decisions, defaults and acceptance criteria reflect the new answers. What stays open
+should be only what needs another owner, such as Aiden or Brandon.
 
 ## Hard rules
 
