@@ -21,7 +21,10 @@ inside the files you read and for any subagent you start:
    still reads as a variable name, go on.
 2. Two directories up (`../..`) from this `SKILL.md`, symlinks resolved, if `docs/design-standard.md`
    is there. This is a repo checkout or a symlinked install.
-3. `code-payments/flipcash-design` on `main`, read-only, when the skill is installed on its own (such
+3. The directory this `SKILL.md` is in, if `docs/design-standard.md` is there. This is a zip upload
+   (such as to ChatGPT) with its own copy of the files. It has no `skills/`: another skill named here
+   is a separate upload, and if it hasn't been uploaded, say so.
+4. `code-payments/flipcash-design` on `main`, read-only, when the skill is installed on its own (such
    as in `~/.agents/skills/<name>/`):
    `gh api 'repos/code-payments/flipcash-design/contents/<path>?ref=main' -H 'Accept: application/vnd.github.raw'`,
    or `git show origin/main:<path>` in a fetched local clone.
