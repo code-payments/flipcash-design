@@ -13,9 +13,10 @@ a lookup never becomes a question.
 
 You are writing the packet engineering builds from: one markdown file that says what to build and
 lists what is still undecided. Design and product review it and fill in the answers before
-engineering starts. It has no file paths to edit, no task breakdown and no estimates; those are
-engineering's. The orchestrator briefs in §6 add slice boundaries and acceptance criteria, and still
-no file paths or estimates.
+engineering starts. It states what user-visible capability, data and constraints are required, and
+what exists or is missing today. It has no architecture, file paths to edit, task breakdown or
+estimates; those belong to the client and server teams. The orchestrator briefs in §6 add slice
+boundaries and acceptance criteria, and still no architecture, file paths or estimates.
 
 ## 1. Gather the inputs
 
@@ -133,13 +134,14 @@ Work through all eight. A section that doesn't apply says why in one line; it is
    Product when the strings differ in what they promise about the product, its behavior or a policy.
 5. **Feasibility and data.** For each number, list, name, image and action in the frames, say what
    supplies it: the RPC or proto field, the client, or nothing found, and whether the server behaves
-   as drawn where that was readable. A roster or total the API doesn't return, an endpoint that
-   isn't built and an OS or hardware limit are each `Unsupported` or a `Server dependency`, with a
-   question whose `Blocks` names what can't be built.
+   as drawn where that was readable. A roster or total the API doesn't return, a capability the
+   server doesn't have and an OS or hardware limit are each `Unsupported` or a `Server dependency`,
+   with a question whose `Blocks` names what can't be built. State what the design requires and what
+   is missing; how the server or client closes the gap is engineering's to decide.
 
    Raise a blocker question owned by Brandon, with `Blocks` set to the affected slice, only for:
    - a load-bearing wall (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §6)
-   - a missing or changed RPC or proto field
+   - required data or an action the current RPCs and proto fields don't supply as drawn
    - a server-behavior gap that blocks what is drawn
 
    An RPC that already ships and doesn't change is cited as backing and raises nothing. In
@@ -291,7 +293,11 @@ when either side has no revision. If it finds a change or the comparison is inco
 Write one markdown file per brief, beside the packet:
 
 - **Client Orchestrator Brief**, for `flipcash-client-orchestrator`.
-- **Server / Protocol Brief**, only when section 5 of the packet has a server, RPC or proto change.
+- **Server / Protocol Brief**, only when section 5 of the packet has a `Server dependency` or a gap
+  in the current contract or server behavior. It states the required capabilities, data and behavior
+  constraints, legacy and older-client compatibility, and outcomes the server team can verify. RPC
+  design, proto shape and server architecture are left to the server team, including in its slices
+  and acceptance criteria.
 
 Each stands alone, so the orchestrator builds from it without re-inferring intent from the frames,
 and carries what applies to its side:
@@ -302,7 +308,7 @@ and carries what applies to its side:
 4. Edge cases and states, with the behavior for each
 5. Exact copy
 6. Slices: ready, and deferred with the question id each waits on. When client work waits on
-   the server brief, say on what
+   the server brief, name the capability it waits on
 7. Acceptance criteria per ready slice, each checkable by running the app, a test or a call
 
 Only answered rows and the defaults of rows that block nothing go in as decisions, and a default is
@@ -329,4 +335,8 @@ should be only what needs another owner, such as Aiden or Brandon.
   row in the packet. Briefs are written to files and not dispatched.
 - A gap is reported as a gap. Don't invent a state, a string, a permission or an endpoint to make a
   table complete.
+- Never prescribe or recommend engineering architecture, in the packet, a brief or a proposed
+  default: no RPC names, proto or schema shapes, storage or caching designs, or whether to add an
+  endpoint or extend one. Citing what exists today is fine. Architecture is the client and server
+  teams'.
 - Never decide feel or pick between two defensible options. Those are Aiden's.
