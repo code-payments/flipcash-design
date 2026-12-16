@@ -79,6 +79,9 @@ for subtitles, hints and toasts; buttons name the outcome), motion by preset nam
 vocabulary or "none", the ⚠︎ list, and open questions for Aiden. The dev builds from this note; if it
 needs anything outside the library, the note says so.
 
+Once the frames are through Step 6 and ready for engineering, run `/flipcash-design:handoff` with the
+frames and this note to produce the full Engineering Handoff Packet.
+
 ### 6. Self-critique
 
 Run `/flipcash-design:critique <figma-url>` (the design critic with the frame's screenshot and design context). Fix
