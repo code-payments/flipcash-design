@@ -11,6 +11,21 @@ reads as a room in the same house and the dev can implement it from library comp
 inventing a visual language; the House Standard and the library are the language. Where they are
 silent, you propose and flag. Aiden decides.
 
+## Where the house files are
+
+Paths written `${CLAUDE_PLUGIN_ROOT}/...` are files in the `flipcash-design` repo (`docs/`, `tokens/`,
+`agents/`, `skills/`). Resolve that root once, in this order, and use the same root for the paths
+inside the files you read and for any subagent you start:
+
+1. `${CLAUDE_PLUGIN_ROOT}`, if set. Claude Code fills it in for a plugin install. If it is empty or
+   still reads as a variable name, go on.
+2. Two directories up (`../..`) from this `SKILL.md`, symlinks resolved, if `docs/design-standard.md`
+   is there. This is a repo checkout or a symlinked install.
+3. `code-payments/flipcash-design` on `main`, read-only, when the skill is installed on its own (such
+   as in `~/.agents/skills/<name>/`):
+   `gh api 'repos/code-payments/flipcash-design/contents/<path>?ref=main' -H 'Accept: application/vnd.github.raw'`,
+   or `git show origin/main:<path>` in a fetched local clone.
+
 ## Load first
 
 0. `${CLAUDE_PLUGIN_ROOT}/docs/figma-screens.md`: the Screen Kit. Every frame is an instance of `Screen/iOS` or
@@ -22,9 +37,12 @@ silent, you propose and flag. Aiden decides.
    `.claude/docs/design/components.md`): every component, when to use it, what to use instead. With
    no app repo, the Figma library in step 4 is the catalog.
 3. `${CLAUDE_PLUGIN_ROOT}/docs/lenses/layout-and-hierarchy.md` and `lenses/states-and-copy.md`.
-4. The Figma library. Load the `figma:figma-use` skill, then `get_libraries` and
-   `search_design_system` for "Components – Flipcash". Only published components and variables are
-   available to this spec; anything else is "not available" and goes in the ⚠︎ list.
+4. The Figma library. Call the Figma MCP tools `get_libraries` and `search_design_system` for
+   "Components – Flipcash", read with `get_metadata`, `get_screenshot` and `get_design_context`, and
+   build the frames with `use_figma`. In Claude Code, load `figma:figma-use` (for `use_figma`) and
+   `figma:figma-design-to-code` (for `get_design_context`) first if installed. Only published
+   components and variables are available to this spec; anything else is "not available" and goes in
+   the ⚠︎ list.
 5. The screens in the main design file nearest to the job (search by screen name), so the new screen
    matches its neighbours.
 
@@ -79,13 +97,16 @@ for subtitles, hints and toasts; buttons name the outcome), motion by preset nam
 vocabulary or "none", the ⚠︎ list, and open questions for Aiden. The dev builds from this note; if it
 needs anything outside the library, the note says so.
 
-Once the frames are through Step 6 and ready for engineering, run `/flipcash-design:handoff` with the
-frames and this note to produce the full Engineering Handoff Packet.
+Once the frames are through Step 6 and ready for engineering, run the `handoff` skill
+(`/flipcash-design:handoff` in Claude Code) with the frames and this note to produce the full
+Engineering Handoff Packet. If it isn't installed, read `${CLAUDE_PLUGIN_ROOT}/skills/handoff/SKILL.md`
+and follow it.
 
 ### 6. Self-critique
 
-Run `/flipcash-design:critique <figma-url>` (the design critic with the frame's screenshot and design context). Fix
-Blocking and Should fix in the frame; leave Taste calls in the note for Aiden.
+Run the `critique` skill (`/flipcash-design:critique` in Claude Code) on the frame's URL: the design
+critic with the frame's screenshot and design context. If the skill isn't installed, read `${CLAUDE_PLUGIN_ROOT}/skills/critique/SKILL.md` and
+follow it. Fix Blocking and Should fix in the frame; leave Taste calls in the note for Aiden.
 
 ## Hard rules
 

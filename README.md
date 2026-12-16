@@ -1,34 +1,54 @@
 # flipcash-design
 
-The Flipcash House Standard as a Claude Code plugin: the design standard, the decision log, the Figma
-Screen Kit and three review lenses, plus the skills and agents that use them. Designers use it to
-build Figma screens from the published library. iOS and Android engineers use it in their app repos
-to review UI changes against the same rules.
+The Flipcash House Standard as agent skills and a Claude Code plugin: the design standard, the
+decision log, the Figma Screen Kit and three review lenses, plus the skills and agents that use them.
+Designers use it to build Figma screens from the published library. iOS and Android engineers use it
+in their app repos to review UI changes against the same rules.
 
 Aiden owns the standard. Taste calls are his.
 
 ## Install
+
+Both paths need read access to this repo on GitHub.
+
+### Any agent (Codex, Cursor, Gemini, OpenCode, Claude Code)
+
+```
+npx skills add code-payments/flipcash-design
+```
+
+This installs the four skills. The docs, tokens and agent role files stay in this repo, and the
+skills read them from `main`, so sign in with `gh auth login` or keep a local clone. Run
+`npx skills update` to pick up changes to the skills.
+
+For Figma work, connect the Figma MCP server in your agent's MCP settings.
+
+### Claude Code plugin
+
+Adds the three agents and the `/flipcash-design:*` slash namespace, with the docs and tokens
+installed beside the skills.
 
 ```
 /plugin marketplace add code-payments/flipcash-design
 /plugin install flipcash-design@flipcash-design
 ```
 
-Adding the marketplace clones this repo, so you need read access to it on GitHub. To pick up changes,
-run `/plugin marketplace update flipcash-design`, then update the plugin from the **Installed** tab in
-`/plugin` or with `claude plugin update flipcash-design@flipcash-design`.
+To pick up changes, run `/plugin marketplace update flipcash-design`, then update the plugin from the
+**Installed** tab in `/plugin` or with `claude plugin update flipcash-design@flipcash-design`.
 
-### Designers: Figma
-
-The Figma work goes through the Figma MCP server and Figma's skills (`figma:figma-use`,
-`figma:figma-design-to-code`). Both come with Figma's plugin:
+For Figma work, Figma's plugin brings the MCP server and its skills (`figma:figma-use`,
+`figma:figma-design-to-code`):
 
 ```
 /plugin install figma@claude-plugins-official
 ```
 
-Then run `/mcp` and authenticate the `figma` server. Your Figma account needs access to the
-**Components – Flipcash** library; `docs/figma-screens.md` gives its file and page ids.
+Then run `/mcp` and authenticate the `figma` server.
+
+### Designers: the Figma library
+
+Your Figma account needs access to the **Components – Flipcash** library; `docs/figma-screens.md`
+gives its file and page ids.
 
 ## What's in it
 
@@ -38,11 +58,11 @@ Then run `/mcp` and authenticate the `figma` server. Your Figma account needs ac
 | `docs/design-decisions.md` | Settled calls, dated, each with its reason |
 | `docs/figma-screens.md` | The Screen Kit: how every Figma screen is built |
 | `docs/lenses/` | Layout and hierarchy, motion, states and copy: numbered rules a review cites |
-| `skills/design-spec` | `/flipcash-design:design-spec`: a product idea to a Figma spec in the house's materials |
-| `skills/critique` | `/flipcash-design:critique`: review a PR, branch, screen or Figma frame against the standard |
-| `skills/handoff` | `/flipcash-design:handoff`: a Figma design to an Engineering Handoff Packet for review before engineering starts: what stays or goes, legacy and edge cases, states, copy, server and proto feasibility and open questions. Writes a client orchestrator brief once they're answered, or earlier for unblocked slices, and a server/protocol brief only when a server or contract change is needed |
-| `skills/walkthrough` | `/flipcash-design:walkthrough`: a punch list of what drifted since the last walkthrough |
-| `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change |
+| `skills/design-spec` | A product idea to a Figma spec in the house's materials |
+| `skills/critique` | Review a PR, branch, screen or Figma frame against the standard |
+| `skills/handoff` | A Figma design to an Engineering Handoff Packet for review before engineering starts: what stays or goes, legacy and edge cases, states, copy, server and proto feasibility and open questions. Writes a client orchestrator brief once they're answered, or earlier for unblocked slices, and a server/protocol brief only when a server or contract change is needed |
+| `skills/walkthrough` | A punch list of what drifted since the last walkthrough |
+| `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change. Claude Code registers them from the plugin; in another agent, have it read the file and run the role |
 | `tokens/` | The motion, type, color and haptic values both apps test themselves against, and the schema that checks the file |
 
 ## App repos
@@ -53,7 +73,7 @@ The standard says what to build. Each app keeps its own record of how:
 - `.claude/docs/design/implementation.md`: the code forms for each lens rule, and the folders,
   commands and off-limits paths the agents need.
 
-When the plugin runs inside an app repo, the skills and agents read both files. Without them,
+When the skills run inside an app repo, the skills and agents read both files. Without them,
 `design-spec` and `critique` work from the Figma library alone, `handoff` marks the rows that need
 checking against the shipped app, and the surveyor, carpenter and walkthrough stop. The iOS repo has both files. Android has neither yet (its
 `docs/architecture/07-design-system.md` describes the UI modules, not each component) and needs
