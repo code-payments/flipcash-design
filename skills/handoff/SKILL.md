@@ -36,7 +36,9 @@ no file paths or estimates.
 - **Notes and comments.** Read overview, label and note frames, and the Figma comments on the nodes
   (`get_comments`); if comments can't be read, say so in `Inputs`. A claim about the baseline
   ("replaces X", "same tray as chat") is checked against the shipped code before frames are matched
-  to it. In design-only mode it is `Confirm against shipped`.
+  to it. When the code shows a note misnames the baseline, correct it in section 1 of the packet
+  (and section 6 if relevant), audit against what ships, and don't ask Design to confirm the
+  replacement. In design-only mode the claim is `Confirm against shipped`.
 - **The `design-spec` note**, if there is one: the Step 5 note in the frame description or the reply.
   It is a claim about the frames. Check it against them.
 - **The brief**, if there is one: who asked for what, and why.
@@ -93,8 +95,9 @@ Work through all eight. A section that doesn't apply says why in one line; it is
    - `Add`: new in the frames, ships nowhere today
    - `Change`
    - `Remove`: says where its action goes, or that the action goes away
-   - `Undecided`: ships today and is absent from the frames, with no brief or decision row that
-     settles it. It gets a question; it is never silently dropped or guessed.
+   - `Undecided`: ships today and is absent from the frames, with no note, brief or decision row
+     that settles it. It gets a question; it is never silently dropped or guessed. The shipped
+     surface a note replaces, even under the wrong name, is `Change` or `Remove`, not `Undecided`.
 
    Then audit what the change does to what already exists: users holding legacy state or data
    (values in a removed field, muted chats, moderation lists, saved settings), older app versions
@@ -168,6 +171,11 @@ Work through all eight. A section that doesn't apply says why in one line; it is
    shipped behavior), or `none, waits on Aiden`. On a blocker row owned by Brandon, it is
    `none, waits on Brandon`. In full context, look in the code before giving a question to Eng: what
    the code answers is a finding, not a question.
+
+   Don't open a question to confirm an intentional replacement or redesign; it was designed for a
+   reason. Questions are for real gaps: a silent drop (shipped, neither drawn nor mentioned), an
+   unaddressed consequence (a removal that strands a surviving flow, Block now exiting a group), a
+   conflict, or a missing state or owner.
 8. **Rollout, platform and analytics.** The feature flag and audience (everyone, or gated and on
    what), the reference platform (iOS unless the brief says otherwise), and any new analytics event
    or metric with the question it answers. An unknown here is a row in 7.
