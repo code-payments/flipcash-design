@@ -76,12 +76,12 @@ gap, it goes into the packet as the next question id, not into the brief as a ch
 ## 7. Report
 
 Give the packet's path (and any briefs' paths) and, in chat: what can start now (the ready slices,
-§4), the deferred slices with the question ids they wait on, the blockers with Brandon's called out,
+§4), the deferred slices with the question ids they wait on, the blockers by owner (Client and Server),
 and the open questions grouped by owner.
 
 If the person running the skill can still answer open questions, offer to resolve their rows now,
 before the briefs go to engineering. Write each answer into its `Answer` column and update the ready
 slices and the Status line. If briefs were already generated, refresh the ones the answers affect.
-What stays open should be only what needs another owner, such as Aiden or Brandon.
+What stays open should be only what needs another owner, such as Client or Server.
 
 The hard rules in the method doc apply. Briefs are written to files and not dispatched.

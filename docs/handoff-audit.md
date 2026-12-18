@@ -81,8 +81,8 @@ default from `origin/HEAD` rather than assuming `main`, and record the commit SH
   server code behind it. Read upstream and server repos locally or read-only with `gh`, and record
   their SHAs too; each client-protocol package's lock file names the upstream commit it was
   generated from. When upstream isn't readable, fall back to the client-protocol package; when the
-  server isn't, server behavior is `Confirm with eng`.
-- The apps don't vendor protos, so something missing from an app repo is `Confirm with eng`; call it
+  server isn't, server behavior is `Confirm with server`.
+- The apps don't vendor protos, so something missing from an app repo is `Confirm with server`; call it
   unbacked only after reading the contract.
 - Code existing is not shipping. Check for a feature flag or a hard-coded-off branch before calling
   a surface, state or RPC call shipped, in any section below, and name the gate if there is one.
@@ -130,7 +130,7 @@ Work through all eight. A section that doesn't apply says why in one line; it is
 4. **Copy.** Every string verbatim from the frame or the app: titles, buttons, subtitles,
    placeholders, toasts, alerts, errors, destructive confirmations. A state that needs words and has
    none is `Needed`; don't write the line for it. When both apps were read and their strings differ
-   for the same place, show both and raise a question: owned by Aiden when the difference is tone,
+   for the same place, show both and raise a question: owned by Design when the difference is tone,
    voice or two defensible wordings (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §7), and by
    Product when the strings differ in what they promise about the product, its behavior or a policy.
 5. **Feasibility and data.** For each number, list, name, image and action in the frames, say what
@@ -140,14 +140,15 @@ Work through all eight. A section that doesn't apply says why in one line; it is
    with a question whose `Blocks` names what can't be built. State what the design requires and what
    is missing; how the server or client closes the gap is engineering's to decide.
 
-   Raise a blocker question owned by Brandon, with `Blocks` set to the affected slice, only for:
-   - a load-bearing wall (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §6)
-   - required data or an action the current RPCs and proto fields don't supply as drawn
-   - a server-behavior gap that blocks what is drawn
+   Raise a blocker question with `Blocks` set to the affected slice, only for the cases below. Server
+   owns the data and server-behavior ones; Client owns the load-bearing wall:
+   - a load-bearing wall (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §6): Client
+   - required data or an action the current RPCs and proto fields don't supply as drawn: Server
+   - a server-behavior gap that blocks what is drawn: Server
 
    An RPC that already ships and doesn't change is cited as backing and raises nothing. In
-   design-only mode an unknown is `Confirm with eng` with the specific thing to confirm; when one of
-   the three is evident without the code, raise the Brandon question anyway.
+   design-only mode an unknown is `Confirm with client` or `Confirm with server` with the specific thing to confirm; when one of
+   the three is evident without the code, raise the blocker question anyway.
 6. **Design self-conflicts and taste calls.** Look for what will make a dev pick one of two answers:
    - a note that disagrees with its frame on a width, fill, opacity or behavior
    - a value that disagrees with its token in `design-tokens.json` (give the key and its `status`).
@@ -165,19 +166,19 @@ Work through all eight. A section that doesn't apply says why in one line; it is
 
    Before raising something as open, check the decision log: a settled call is cited, not re-asked.
    A citation gives the row's date and quotes its text exactly; a paraphrase can change the call.
-   Calls reserved for Aiden (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §7) are listed with the
+   Calls the standard reserves for Design (`${CLAUDE_PLUGIN_ROOT}/docs/design-standard.md` §7) are listed with the
    options and the rule that applies, without a recommendation on feel. This is not a critique. For
    a review of the frames against the lenses, point to the `critique` skill
    (`/flipcash-design:critique` in Claude Code) or link its existing findings; don't re-run or
    re-write them here.
 7. **Open questions.** Everything unresolved from 1–6 goes in one table and is raised at once. Don't
-   stop to ask them one at a time while writing. Each row has an owner (Design, Product, Aiden,
-   Brandon or Eng), a proposed default, what that default costs if it's wrong or later reversed, and
+   stop to ask them one at a time while writing. Each row has an owner (Design, Client, Server
+   or Product), a proposed default, what that default costs if it's wrong or later reversed, and
    `Blocks`: the slice or surface that can't be built until it is answered, or `nothing`. Scope
    `Blocks` as narrowly as is true, so one open question doesn't hold work that doesn't depend on
-   it. On a row owned by Aiden, the default is only what eng builds while waiting (usually the
-   shipped behavior), or `none, waits on Aiden`. On a blocker row owned by Brandon, it is
-   `none, waits on Brandon`. In full context, look in the code before giving a question to Eng: what
+   it. On a taste-call row owned by Design, the default is only what the client builds while waiting (usually the
+   shipped behavior), or `none, waits on Design`. On a blocker row, it is
+   `none, waits on <owner>`. In full context, look in the code before giving a question to Client or Server: what
    the code answers is a finding, not a question.
 
    Don't open a question to confirm an intentional replacement or redesign; it was designed for a
@@ -201,7 +202,7 @@ these headings, so two packets can be compared:
 - Mode: <Design-only | Full context: iOS `<sha>`, Android `<sha>`, protocol `<repo@sha, …>`, upstream `<repo@sha, …>`, server `<repo@sha, …, or not readable>`>
 - Inputs: <design-spec note, brief, previous packet>
 - Phase: <Preflight | Handoff>: Preflight while design is still changing and the questions are being worked, Handoff once `handoff` takes it over
-- Status: <n> open questions, <n> blockers, i.e. questions that block a slice (<n> Brandon). Can start now: <ready slices>
+- Status: <n> open questions, <n> blockers, i.e. questions that block a slice (<n> Client, <n> Server). Can start now: <ready slices>
 
 ## 1. Keep / Add / Change / Remove / Undecided
 | Element | Ships today (iOS / Android) | Figma | Disposition | Detail or Q |
@@ -244,10 +245,10 @@ these headings, so two packets can be compared:
 ```
 
 A **blocker**, in the Status count and the report, is any open question whose `Blocks` cell isn't
-`nothing`, whoever owns it. Count the Brandon ones separately.
+`nothing`, whoever owns it. Count them by owner.
 
 A slice is **ready** only when no open question blocks it and it rests on no row still marked
-`Confirm against shipped` or `Confirm with eng`. Otherwise it is deferred. Every unconfirmed item
+`Confirm against shipped`, `Confirm with client` or `Confirm with server`. Otherwise it is deferred. Every unconfirmed item
 that defers a slice gets a question id: cite it in the row's `Q` cell and name the slice in the
 question's `Blocks`. The Status line, the briefs in §6 and the report in §7 all use this rule.
 
@@ -297,4 +298,4 @@ When the input is a previous packet and a newer revision of the frames:
   default: no RPC names, proto or schema shapes, storage or caching designs, or whether to add an
   endpoint or extend one. Citing what exists today is fine. Architecture is the client and server
   teams'.
-- Never decide feel or pick between two defensible options. Those are Aiden's.
+- Never decide feel or pick between two defensible options. Those are Design's.

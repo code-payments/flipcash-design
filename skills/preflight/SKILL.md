@@ -54,7 +54,7 @@ with the person running it, grouped by who can settle them:
   from here.
 - **Answerable by them** (Design or Product rows): ask, write the answer into the row's `Answer`
   column, update the sections that cited it, and recount Status and the ready slices.
-- **Not theirs** (Aiden's taste calls, Brandon's blockers, Eng): leave them open with their
+- **Not theirs** (Client and Server rows, and taste calls the standard reserves in its §7): leave them open with their
   proposed default, and list them so the person can take them to the owner.
 
 Ask one group at a time, and don't invent an answer to fill a row. Answers given here count as
