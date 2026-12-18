@@ -18,7 +18,7 @@ that access to build the zips.
 npx skills add code-payments/flipcash-design
 ```
 
-This installs the four skills. The docs, tokens and agent role files stay in this repo, and the
+This installs the five skills. The docs, tokens and agent role files stay in this repo, and the
 skills read them from `main`, so sign in with `gh auth login` or keep a local clone. Run
 `npx skills update` to pick up changes to the skills.
 
@@ -55,7 +55,9 @@ scripts/build-skill-zips.sh
 ```
 
 That writes `handoff.zip`, `preflight.zip`, `critique.zip` and `design-spec.zip` to `dist/`. Upload the ones you want
-and connect Figma in ChatGPT. `design-spec` hands off to the other two, so upload all three with it.
+and connect Figma in ChatGPT. `design-spec` hands off to the other three, so upload all four with it.
+`handoff` and `preflight` each carry the shared method doc, so either works alone. ChatGPT has no app
+repo to read, so both run in design-only mode there and mark what ships as `Confirm against shipped`.
 
 - A zip is a copy of the docs, tokens and skill at the commit it was built from. Rebuild and
   re-upload to pick up changes.
