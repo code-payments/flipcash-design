@@ -12,7 +12,7 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
 # walkthrough is left out: it needs an app repo to read and build.
-skills=(critique design-spec handoff)
+skills=(critique design-spec handoff preflight)
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
