@@ -54,7 +54,7 @@ If your ChatGPT workspace allows uploading custom skills, someone with a checkou
 scripts/build-skill-zips.sh
 ```
 
-That writes `handoff.zip`, `critique.zip` and `design-spec.zip` to `dist/`. Upload the ones you want
+That writes `handoff.zip`, `preflight.zip`, `critique.zip` and `design-spec.zip` to `dist/`. Upload the ones you want
 and connect Figma in ChatGPT. `design-spec` hands off to the other two, so upload all three with it.
 
 - A zip is a copy of the docs, tokens and skill at the commit it was built from. Rebuild and
@@ -79,7 +79,9 @@ gives its file and page ids.
 | `docs/lenses/` | Layout and hierarchy, motion, states and copy: numbered rules a review cites |
 | `skills/design-spec` | A product idea to a Figma spec in the house's materials |
 | `skills/critique` | Review a PR, branch, screen or Figma frame against the standard |
-| `skills/handoff` | A Figma design to an Engineering Handoff Packet for review before engineering starts: what stays or goes, legacy and edge cases, states, copy, server and proto feasibility and open questions. Writes a client orchestrator brief once they're answered, or earlier for unblocked slices, and a server/protocol brief only when a server or contract change is needed |
+| `skills/handoff` | Takes the packet to engineering: checks it is still current, applies the last answers, writes a client orchestrator brief (earlier for unblocked slices) and a server/protocol brief only when a server or contract change is needed. With no `preflight` packet it runs the whole audit itself |
+| `skills/preflight` | The design-phase half of handoff: audits frames against what ships, writes the packet, works its open questions with the designer and re-runs as frames change, without writing briefs |
+| `docs/handoff-audit.md` | The method `preflight` and `handoff` share: inputs, audit, packet skeleton, update rules |
 | `skills/walkthrough` | A punch list of what drifted since the last walkthrough |
 | `agents/` | `design-critic` judges, `design-surveyor` maps code, `design-carpenter` makes one scoped change. Claude Code registers them from the plugin; in another agent, have it read the file and run the role |
 | `tokens/` | The motion, type, color and haptic values both apps test themselves against, and the schema that checks the file |

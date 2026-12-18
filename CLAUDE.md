@@ -15,8 +15,9 @@ Read these before building anything:
 
 The skills in `skills/` install with `npx skills add` or as part of the Claude Code plugin (see
 `README.md`): `design-spec` turns an idea into a Figma spec, `critique` reviews a frame against the
-standard, and `handoff` turns finished frames into the packet design and product review before
-engineering starts. The plugin namespaces them as `/flipcash-design:<skill>`. Figma work needs the
+standard, `preflight` works the Engineering Handoff Packet with design while frames are still
+changing, and `handoff` takes that packet (or builds it from scratch) to engineering. Both follow
+`docs/handoff-audit.md`. The plugin namespaces them as `/flipcash-design:<skill>`. Figma work needs the
 Figma MCP server, set up as the README describes.
 
 ## Changing the standard

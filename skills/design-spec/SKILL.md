@@ -101,9 +101,11 @@ for subtitles, hints and toasts; buttons name the outcome), motion by preset nam
 vocabulary or "none", the ⚠︎ list, and open questions for Aiden. The dev builds from this note; if it
 needs anything outside the library, the note says so.
 
+While the frames are still changing, run the `preflight` skill (`/flipcash-design:preflight` in
+Claude Code) with the frames and this note to find the gaps and work through the open questions.
 Once the frames are through Step 6 and ready for engineering, run the `handoff` skill
-(`/flipcash-design:handoff` in Claude Code) with the frames and this note to produce the full
-Engineering Handoff Packet. If it isn't installed, read `${CLAUDE_PLUGIN_ROOT}/skills/handoff/SKILL.md`
+(`/flipcash-design:handoff`) on the same packet, or with no packet for the full flow, to check it is
+current and write the briefs. If either isn't installed, read `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`
 and follow it.
 
 ### 6. Self-critique
