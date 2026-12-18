@@ -48,7 +48,13 @@ Then run `/mcp` and authenticate the `figma` server.
 
 ### ChatGPT
 
-If your ChatGPT workspace allows uploading custom skills, someone with a checkout builds the zips:
+With the GitHub connector on this repo, no build is needed. Start a chat with:
+
+> Read `AGENTS.md` in `code-payments/flipcash-design`, then run `preflight` on <Figma node or URL>.
+
+`AGENTS.md` maps the request to a skill and says what to do without `gh`, `git` or registered agents.
+It runs design-only unless an app repo is connected too. If your workspace allows custom skill uploads
+instead, someone with a checkout builds the zips:
 
 ```
 scripts/build-skill-zips.sh
